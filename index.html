@@ -1181,6 +1181,8 @@
   .mc-aviso{font-size:10.5px;color:#a32f28;background:#fdecea;border-radius:6px;padding:5px 7px;margin-top:6px;line-height:1.3;}
   .mc-acts{display:flex;align-items:center;gap:6px;margin-top:9px;}
   .mc-acts .btn{padding:5px 11px;font-size:12px;}
+  .mc-limpar{white-space:nowrap;border:0;background:transparent;color:#b3261e;font-weight:700;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px;transition:background .15s;}
+  .mc-limpar:hover{background:#fdecec;}
   .mc-hoje{border:0;background:transparent;color:#3B6A1F;font-weight:700;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px;}
   .mc-hoje:hover{background:#f1f4ee;}
 
@@ -1712,6 +1714,7 @@
             <option value="AEMB">A embarcar</option>
             <option value="PEND">Reembarque pendente</option>
             <option value="SEM">Sem programa&ccedil;&atilde;o</option>
+            <option value="SESC">Sem escala</option>
             <option value="TRANS">Em translado</option>
           </select>
           <label>Turma</label>
@@ -2162,6 +2165,7 @@
       <div class="leg-row"><span class="dot" style="background:var(--amarelo-st);"></span> A embarcar (embarque programado)</div>
       <div class="leg-row"><span class="dot" style="background:var(--azul-st);"></span> Reembarque pendente (registrar novo embarque)</div>
       <div class="leg-row"><span class="dot" style="background:var(--cinza-st);"></span> Sem programa&ccedil;&atilde;o</div>
+      <div class="leg-row"><span class="dot" style="background:#5b6470;"></span> Sem escala (datas exclu&iacute;das)</div>
     </div>
     <div class="dlg-foot"><button class="btn" onclick="closeDlg('dlg-legenda')">Fechar</button></div>
   </div>
@@ -2258,6 +2262,7 @@ var ST = {
   PEND: {label:'REEMB. PENDENTE',  cor:'var(--azul-st)',     hex:'#2563eb'},
   NAEMB: {label:'NÃO EMBARCOU',    cor:'#a64942',            hex:'#a64942'},
   SEM:  {label:'SEM PROGRAM.',     cor:'var(--cinza-st)',    hex:'#9e9e9e'},
+  SESC: {label:'SEM ESCALA',       cor:'#5b6470',            hex:'#5b6470'},
   TRANS: {label:'EM TRANSLADO',    cor:'var(--amarelo-pa)',  hex:'#eaa837'}
 };
 
@@ -2358,6 +2363,7 @@ function load(){
     .then(function(data){
       console.log('[LOAD] ✓ Dados recebidos. Total de colaboradores:', (data||[]).length);
       (data||[]).forEach(function(c){ (c.embarques||[]).sort(function(a,b){ return b.data_embarque.localeCompare(a.data_embarque); }); });
+      (data||[]).forEach(function(c){ if(c.sem_escala){ c.embarques_hist = c.embarques || []; c.embarques = []; } });
       state.colabs = data || [];
       state.online = true;
       efSelo(true);
@@ -2404,6 +2410,7 @@ function updateCCFilter(){
 function byId(id){ for(var i=0;i<state.colabs.length;i++){ if(state.colabs[i].id===id) return state.colabs[i]; } return null; }
 
 function statusInfo(c){
+  if(c.sem_escala) return { code:'SESC', e:null, detalhe:'Sem datas de embarque' };
   if(c.nao_embarcou) return { code:'NAEMB', e:null, detalhe:'Não embarcou na data prevista' };
   var e = (c.embarques && c.embarques[0]) || null;
   var h = hoje();
@@ -2660,7 +2667,7 @@ function ccGrupo(c){ return c.cc ? String(c.cc) : ''; }
 function linhaGrupoCC(g, info){
   var n=info.itens.length, fechado=!!state.ccFechados[g];
   var resumo='';
-  ['EMB','TRANS','DES','AEMB','PEND','NAEMB','SEM'].forEach(function(code){
+  ['EMB','TRANS','DES','AEMB','PEND','NAEMB','SEM','SESC'].forEach(function(code){
     if(info.st[code]) resumo+='<span class="grp-st" title="'+ST[code].label+'"><span class="dot" style="background:'+ST[code].hex+';"></span>'+info.st[code]+'</span>';
   });
   return '<tr class="grp-cc'+(fechado?' fechado':'')+'" data-cc="'+esc(g)+'" onclick="toggleGrupoCC(this.getAttribute(\'data-cc\'))">'
@@ -2689,7 +2696,7 @@ function render(){
     return (a.nome||'').localeCompare(b.nome||'','pt-BR');
   });
 
-  var counts={EMB:0,DES:0,AEMB:0,PEND:0,NAEMB:0,SEM:0,TRANS:0};
+  var counts={EMB:0,DES:0,AEMB:0,PEND:0,NAEMB:0,SEM:0,TRANS:0,SESC:0};
   var all=colabsOrdenados.map(function(c){ return {c:c, si:statusInfo(c)}; });
   all.forEach(function(r){ counts[r.si.code]++; });
   var top={sit:sit, turma:turma, cc:cc, q:q};
@@ -3240,7 +3247,7 @@ function montarExcelBackup(){
 
   /* ---------- Aba 1: Resumo ---------- */
   var wr = wb.addWorksheet('Resumo', { views:[{ showGridLines:false }] });
-  var COD = ['EMB','TRANS','DES','AEMB','PEND','NAEMB','SEM'];
+  var COD = ['EMB','TRANS','DES','AEMB','PEND','NAEMB','SEM','SESC'];
   var totSt = {}; COD.forEach(function(k){ totSt[k] = 0; });
   var porCC = {};
   linhas.forEach(function(x){
@@ -3552,8 +3559,8 @@ function abrirHistColab(id, silencioso){
     + '<div class="hc-meta">' + [c.matricula ? 'Matrícula ' + esc(c.matricula) : '', c.cc ? 'CC ' + esc(c.cc) : '', esc(c.funcao || ''), c.turma ? 'Turma ' + esc(c.turma) : '', 'Escala ' + esc(c.escala || (c.dias_embarcado + 'x' + c.dias_folga))].filter(Boolean).join(' &nbsp;•&nbsp; ') + '</div></div>'
     + '<div class="hc-st"><span class="badge pill-st" style="--c:' + st.hex + ';">' + st.label + '</span><div class="hc-det">' + esc(si.detalhe) + '</div></div>';
   var pode = state.editMode;
-  var ciclos = (c.embarques || []).map(function(e, i){
-    return '<tr' + (i === 0 ? ' class="atual"' : '') + '><td>' + (i === 0 ? '<span class="hc-tag">atual</span>' : '') + fmtBR(e.data_embarque) + '</td><td>' + fmtBR(e.data_desembarque) + '</td><td>' + fmtBR(e.data_reembarque) + '</td><td class="hc-obs">' + esc(e.observacao || '') + '</td>'
+  var ciclos = (c.embarques_hist || c.embarques || []).map(function(e, i){
+    return '<tr' + (i === 0 && !c.sem_escala ? ' class="atual"' : '') + '><td>' + (i === 0 && !c.sem_escala ? '<span class="hc-tag">atual</span>' : '') + fmtBR(e.data_embarque) + '</td><td>' + fmtBR(e.data_desembarque) + '</td><td>' + fmtBR(e.data_reembarque) + '</td><td class="hc-obs">' + esc(e.observacao || '') + '</td>'
       + '<td class="hc-acts">' + (pode ? '<button type="button" class="ic-btn" title="Alterar datas" onclick="editarEmb(\'' + e.id + '\')">&#9998;</button><button type="button" class="ic-btn del" title="Excluir ciclo" onclick="excluirEmb(\'' + e.id + '\')">&#10005;</button>' : '') + '</td></tr>';
   }).join('');
   $('hc-ciclos').innerHTML = '<table class="hc-tab"><thead><tr><th>Embarque</th><th>Desembarque</th><th>Reembarque</th><th>Observação</th><th></th></tr></thead><tbody>'
@@ -3651,8 +3658,25 @@ function desenhaMiniCal(){
     + '<div class="mc-nav"><button type="button" onclick="mcMes(-1)" aria-label="Mês anterior">&#8249;</button><b>' + MC_MESES[mes-1] + ' ' + ano + '</b><button type="button" onclick="mcMes(1)" aria-label="Próximo mês">&#8250;</button></div>'
     + '<div class="mc-sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>'
     + '<div class="mc-grid">' + cel + '</div>' + prev
-    + '<div class="mc-acts"><button type="button" class="mc-hoje" onclick="MC.mes=hoje().slice(0,7);mcEscolher(hoje())">Hoje</button><div style="flex:1"></div>'
+    + '<div class="mc-acts"><button type="button" class="mc-hoje" onclick="MC.mes=hoje().slice(0,7);mcEscolher(hoje())">Hoje</button>' + (e ? '<button type="button" class="mc-limpar" onclick="mcExcluirDatas()" title="Excluir embarque, desembarque e reembarque (status Sem escala)">Excluir datas</button>' : '') + '<div style="flex:1"></div>'
     + '<button type="button" class="btn" onclick="fecharMiniCal()">Cancelar</button><button type="button" class="btn primary" onclick="mcSalvar()"' + (MC.sel && !bloqueio && (!e || MC.sel !== (MC.campo === 'des' ? e.data_desembarque : e.data_embarque) || (MC.campo === 'des' && !MC.manterReemb)) ? '' : ' disabled') + '>Confirmar</button></div>';
+}
+function limparSemEscala(c){
+  if(!c || !c.sem_escala) return Promise.resolve();
+  return api('emb_colaboradores?id=eq.' + c.id, { method:'PATCH', body:{ sem_escala:false } })
+    .then(function(){ c.sem_escala = false; return registrarHist(c.id, c.nome, 'Saiu de "sem escala"', null, {sem_escala:true}, {sem_escala:false}); });
+}
+function mcExcluirDatas(){
+  var c = byId(MC.colabId); if(!c) return;
+  fecharMiniCal();
+  confirmDlg('Excluir as datas de embarque, desembarque e reembarque de ' + c.nome + '? O status passa para SEM ESCALA. O histórico de embarques continua guardado.', function(){
+    var e = (c.embarques && c.embarques[0]) || null;
+    loading(true);
+    api('emb_colaboradores?id=eq.' + c.id, { method:'PATCH', body:{ sem_escala:true, nao_embarcou:false } })
+      .then(function(){ return registrarHist(c.id, c.nome, 'Datas excluídas (sem escala)', e ? textoCiclo(e.data_embarque, e.data_desembarque, e.data_reembarque) : null, e ? {data_embarque:e.data_embarque, data_desembarque:e.data_desembarque, data_reembarque:e.data_reembarque} : null, {sem_escala:true}); })
+      .then(function(){ toast(c.nome + ': sem escala'); return load(); })
+      .catch(function(err){ loading(false); toast(/sem_escala/.test(String(err.message)) ? 'Rode antes no Supabase o SQL embarque_sem_escala.sql' : 'Erro ao salvar: ' + err.message, true); });
+  });
 }
 function mcSalvar(){
   var c = byId(MC.colabId); if(!c || !MC.sel) return;
@@ -3675,9 +3699,9 @@ function mcSalvar(){
   loading(true);
   var p = e ? api('emb_embarques?id=eq.' + e.id, { method:'PATCH', body: payload })
               .then(function(){ var dif = histDiff(e, payload); return registrarHist(c.id, c.nome, 'Data de embarque alterada (calendário)', dif.texto, dif.antes, dif.depois); })
-            : api('emb_embarques', { method:'POST', body: Object.assign({ colaborador_id: c.id, observacao: '1º embarque' }, payload) })
+            : api('emb_embarques', { method:'POST', body: Object.assign({ colaborador_id: c.id, observacao: (c.embarques_hist && c.embarques_hist.length) ? 'Novo ciclo' : '1º embarque' }, payload) })
               .then(function(){ return registrarHist(c.id, c.nome, 'Embarque registrado (calendário)', textoCiclo(novo, ciclo.des, ciclo.reemb), null, payload); });
-  p.then(function(){ toast('Embarque de ' + c.nome + ' alterado para ' + fmtBR(novo)); return load(); })
+  p.then(function(){ return limparSemEscala(c); }).then(function(){ toast('Embarque de ' + c.nome + ' alterado para ' + fmtBR(novo)); return load(); })
    .catch(function(err){ loading(false); toast('Erro ao salvar: ' + err.message, true); });
 }
 document.addEventListener('mousedown', function(ev){
@@ -3689,7 +3713,7 @@ document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && $('
 /* ================= HISTÓRICO ================= */
 function fillHist(c, podeEditar){
   var rows='';
-  (c.embarques||[]).forEach(function(e){
+  (c.embarques_hist||c.embarques||[]).forEach(function(e){
     rows+='<tr><td>'+fmtBR(e.data_embarque)+'</td><td>'+fmtBR(e.data_desembarque)+'</td><td>'+fmtBR(e.data_reembarque)+'</td><td>'+esc(e.observacao||'')+'</td><td style="text-align:center;">'
       +(podeEditar ? '<span class="act act-edit" title="Alterar datas" data-emb="'+e.id+'">&#9998;</span><span class="act act-del" title="Excluir ciclo" style="color:#c33;" data-emb="'+e.id+'">&#10005;</span>' : '—')
       +'</td></tr>';
@@ -3698,7 +3722,7 @@ function fillHist(c, podeEditar){
 }
 function colabDoEmb(embId){
   var achou = null;
-  state.colabs.forEach(function(c){ (c.embarques||[]).forEach(function(e){ if(e.id===embId) achou = {c:c, e:e}; }); });
+  state.colabs.forEach(function(c){ (c.embarques_hist||c.embarques||[]).forEach(function(e){ if(e.id===embId) achou = {c:c, e:e}; }); });
   return achou;
 }
 function textoCiclo(emb, des, re){ return 'Embarque '+fmtBR(emb)+' → desembarque '+fmtBR(des)+' → reembarque '+fmtBR(re); }
@@ -3776,6 +3800,7 @@ function salvarEmb(){
   loading(true);
   var p;
   var cH = state.embColab;
+  var limparSE = !state.embEditId && cH && cH.sem_escala;
   if(state.embEditId){
     console.log('Atualizando embarque ID:', state.embEditId);
     var ceA = colabDoEmb(state.embEditId), eA = ceA ? ceA.e : null;
@@ -3788,7 +3813,8 @@ function salvarEmb(){
     payload.colaborador_id = state.embColab.id;
     console.log('Criando novo embarque para colaborador:', state.embColab.id);
     p = api('emb_embarques', {method:'POST', body:payload})
-      .then(function(){ return registrarHist(cH.id, cH.nome, 'Embarque registrado', textoCiclo(emb, des, re)+(payload.observacao ? ' • '+payload.observacao : ''), null, payload); });
+      .then(function(){ return registrarHist(cH.id, cH.nome, 'Embarque registrado', textoCiclo(emb, des, re)+(payload.observacao ? ' • '+payload.observacao : ''), null, payload); })
+      .then(function(){ if(limparSE) return limparSemEscala(cH); });
   }
   p.then(function(){
       console.log('Embarque salvo com sucesso, carregando dados...');
@@ -3992,7 +4018,7 @@ function pct(n,t){ return t ? Math.round(n*1000/t)/10 : 0; }
 /* Filtro por CC do dashboard: null = todos, '' = sem CC, '1225' = CC específico */
 state.dashCC = null;   // null = todos, '' = sem CC, '1225' = CC específico
 state.dashST = null;   // null = todos, 'EMB', 'DES', ...
-var ORDEM_ST = ['EMB','TRANS','DES','AEMB','PEND','NAEMB','SEM'];
+var ORDEM_ST = ['EMB','TRANS','DES','AEMB','PEND','NAEMB','SEM','SESC'];
 function passaCC(c){ return state.dashCC===null || String(c.cc||'')===state.dashCC; }
 function passaST(c){ return state.dashST===null || statusInfo(c).code===state.dashST; }
 function dashBase(){ return state.colabs.filter(function(c){ return passaCC(c) && passaST(c); }); }
@@ -4365,7 +4391,7 @@ function abrirColabsFuncao(nomeFuncao){
   $('func-tit').textContent = nomeFuncao;
   $('func-sub').textContent = lista.length+' colaborador'+(lista.length===1?'':'es')+' '+descricaoFiltrosDash();
   var cont={}; lista.forEach(function(r){ cont[r.si.code]=(cont[r.si.code]||0)+1; });
-  $('func-res').innerHTML = ['EMB','TRANS','DES','AEMB','PEND','NAEMB','SEM'].filter(function(k){ return cont[k]; }).map(function(k){
+  $('func-res').innerHTML = ['EMB','TRANS','DES','AEMB','PEND','NAEMB','SEM','SESC'].filter(function(k){ return cont[k]; }).map(function(k){
     return '<span><span class="dot" style="background:'+ST[k].hex+';"></span>'+rotuloStatus(k)+': <b>'+cont[k]+'</b></span>';
   }).join('');
   $('func-q').value='';
@@ -5884,7 +5910,7 @@ var VIEW_INFO = {
   alertas:   { ico:'✉️', tit:'Alertas por E-mail' }
 };
 var TIT_SIT = { todos:'Controle de Embarque', EMB:'Embarcados', DES:'Desembarcados', AEMB:'A embarcar',
-  PEND:'Reembarques pendentes', SEM:'Sem programação', TRANS:'Em translado' };
+  PEND:'Reembarques pendentes', SEM:'Sem programação', TRANS:'Em translado', SESC:'Sem escala' };
 
 function abaAtual(){ for(var i=0;i<ABAS.lista.length;i++){ if(ABAS.lista[i].id===ABAS.ativa) return ABAS.lista[i]; } return null; }
 function tituloAba(a){
