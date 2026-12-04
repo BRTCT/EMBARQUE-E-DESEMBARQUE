@@ -1551,6 +1551,42 @@
   select.resp-sel.r-taboca{background-color:#e3effa;color:#1d5f94;border-color:#b7d3ee;}
   select.resp-sel.r-vaz{color:#8a97a6;}
   select.resp-sel:disabled{opacity:.75;cursor:default;}
+
+  /* PCV: etapas configuráveis e mensagem de situação */
+  .pe-fundo{position:fixed;inset:0;background:rgba(15,20,25,.45);backdrop-filter:blur(3px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .pe-fundo.on{opacity:1;pointer-events:auto;}
+  .pe-box{background:#fff;border-radius:16px;width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.28);transform:translateY(12px) scale(.98);transition:transform .28s cubic-bezier(.2,.8,.3,1);overflow:hidden;}
+  .pe-fundo.on .pe-box{transform:none;}
+  .pe-cab{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #eee;}
+  .pe-cab b{flex:1;font-size:16px;} .pe-cab small{display:block;font-size:12px;color:#6b7563;font-weight:400;margin-top:2px;}
+  .pe-x{border:1px solid #e5e5e5;background:#fff;border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:14px;}
+  .pe-corpo{padding:14px 20px;overflow-y:auto;flex:1;}
+  .pe-rod{display:flex;gap:8px;align-items:center;padding:12px 20px;border-top:1px solid #eee;}
+  .pe-rod .flex{flex:1;}
+  #pe-lista{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto;padding-right:2px;}
+  .pe-it{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #e6e8eb;border-radius:11px;background:#fff;animation:peIn .3s cubic-bezier(.2,.8,.3,1) both;transition:background .15s,opacity .15s;}
+  .pe-it.off{background:#f6f7f8;opacity:.65;}
+  @keyframes peIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+  .pe-n{width:24px;height:24px;border-radius:50%;background:#e7eff7;color:#1272b9;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .pe-nome{flex:1;min-width:0;height:34px;border:1px solid transparent;border-radius:8px;padding:0 9px;font-size:13.5px;background:transparent;}
+  .pe-nome:hover{border-color:#e2e4e7;} .pe-nome:focus{outline:none;border-color:#1272b9;background:#fff;box-shadow:0 0 0 3px rgba(18,114,185,.12);}
+  .pe-uso{font-size:11px;color:#6b7563;white-space:nowrap;}
+  .pe-b{border:1px solid #e2e4e7;background:#fff;border-radius:7px;width:28px;height:28px;cursor:pointer;font-size:10px;color:#555;flex-shrink:0;transition:background .15s;}
+  .pe-b:hover:not(:disabled){background:#f1f3f5;} .pe-b:disabled{opacity:.35;cursor:default;}
+  .pe-del{color:#b3261e;} .pe-del.conf{background:#b3261e;color:#fff;border-color:#b3261e;}
+  .pe-fixa{font-size:10.5px;font-weight:700;color:#6b7563;background:#f1f2f4;border-radius:6px;padding:3px 7px;width:58px;text-align:center;flex-shrink:0;}
+  .pe-sw{display:inline-flex;cursor:pointer;flex-shrink:0;} .pe-sw input{display:none;}
+  .pe-sw i{width:34px;height:19px;border-radius:19px;background:#cfd4da;position:relative;transition:background .2s;}
+  .pe-sw i::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.2,.8,.3,1);}
+  .pe-sw input:checked + i{background:#2e9e44;} .pe-sw input:checked + i::after{transform:translateX(15px);}
+  .pe-add{display:flex;gap:8px;margin-top:12px;}
+  .pe-add input,#pm-quem{flex:1;height:38px;border:1px solid #dfe2e6;border-radius:9px;padding:0 11px;font-size:13.5px;}
+  .pe-add input:focus,#pm-quem:focus,#pm-txt:focus{outline:none;border-color:#1272b9;box-shadow:0 0 0 3px rgba(18,114,185,.12);}
+  .pm-op{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+  .pm-op label{font-size:12.5px;color:#444;display:inline-flex;gap:6px;align-items:center;cursor:pointer;}
+  #pm-txt{width:100%;min-height:340px;border:1px solid #dfe2e6;border-radius:11px;padding:12px 13px;font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical;background:#fbfcfd;}
+  #pm-cont{font-size:12px;color:#6b7563;}
+  .pm-wa{background:#25d366 !important;border-color:#25d366 !important;color:#fff !important;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -1809,6 +1845,8 @@
         <button type="button" class="btn" onclick="excluirDoc()">Excluir</button>
         <button type="button" class="btn" onclick="exportarDocsCSV()" title="Baixar planilha (CSV para Excel)">&#11015; Exportar</button>
         <button type="button" class="btn" onclick="goDocsDash(state.docTipo)">&#128200; Dashboard</button>
+        <button type="button" class="btn" id="pcv-bt-etapas" onclick="peAbrir()" title="Criar, renomear, ordenar ou desativar etapas do processo">&#9881; Etapas</button>
+        <button type="button" class="btn primary" id="pcv-bt-msg" onclick="pmAbrir()" title="Texto com a situação de cada processo para enviar a quem pode ajudar">&#9993; Mensagem de situa&ccedil;&atilde;o</button>
         <button type="button" class="btn" onclick="recarregaDocs()" title="Atualizar dados">&#8635;</button>
         <div class="flex"></div>
         <div class="dv-counts" id="dv-counts"></div>
@@ -6877,6 +6915,199 @@ function progBaixar(){
 })();
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && PROG.aberta) progFechar(); });
 
+
+/* ================= PCV: etapas configuráveis + mensagem de situação =================
+   Etapas ficam em emb_pcv_etapas (chave, nome, curto, ordem, ativo, fixa). As 5 etapas
+   originais têm coluna própria em emb_doc_pcv; as criadas aqui guardam a data em
+   emb_doc_pcv.etapas_extra (json { chave: 'aaaa-mm-dd' }). */
+var PCV_ETAPAS_PADRAO = DOCS.pcv.etapas.map(function(e){ return e.slice(); });
+var PCV_FIXAS = PCV_ETAPAS_PADRAO.map(function(e){ return e[0]; });
+state.pcvEtapas = null; state.pcvEtapasSemTabela = false;
+function pcvEtapasLinhas(){
+  if(state.pcvEtapas && state.pcvEtapas.length) return state.pcvEtapas.slice().sort(function(a, b){ return a.ordem - b.ordem; });
+  return PCV_ETAPAS_PADRAO.map(function(e, i){ return { chave:e[0], nome:e[1], curto:e[2] || e[1], ordem:i + 1, ativo:true, fixa:true }; });
+}
+function pcvAplicarEtapas(){
+  DOCS.pcv.etapas = pcvEtapasLinhas().filter(function(l){ return l.ativo !== false; }).map(function(l){ return [l.chave, l.nome, l.curto || l.nome]; });
+}
+function pcvEtapasCarregar(forcar){
+  if(state.pcvEtapas && !forcar) return Promise.resolve();
+  return api('emb_pcv_etapas?select=*&order=ordem.asc').then(function(rows){ state.pcvEtapas = rows || []; state.pcvEtapasSemTabela = false; })
+    .catch(function(){ state.pcvEtapas = []; state.pcvEtapasSemTabela = true; })
+    .then(pcvAplicarEtapas);
+}
+function pcvExtra(r){ var o = r && r.etapas_extra; if(typeof o === 'string'){ try{ o = JSON.parse(o); }catch(e){ o = null; } } return o || {}; }
+function pcvExpandir(rows){
+  var custom = pcvEtapasLinhas().filter(function(l){ return PCV_FIXAS.indexOf(l.chave) < 0; }).map(function(l){ return l.chave; });
+  (rows || []).forEach(function(r){ var ex = pcvExtra(r); custom.forEach(function(k){ r[k] = ex[k] || null; }); });
+  return rows;
+}
+docsCarregar = (function(orig){
+  return function(t, forcar){
+    if(t !== 'pcv') return orig(t, forcar);
+    return pcvEtapasCarregar(forcar).then(function(){ return orig(t, forcar); }).then(function(rows){ return pcvExpandir(rows); });
+  };
+})(docsCarregar);
+docsSalvar = (function(orig){
+  return function(t, dados, id){
+    if(t !== 'pcv') return orig(t, dados, id);
+    var custom = pcvEtapasLinhas().filter(function(l){ return PCV_FIXAS.indexOf(l.chave) < 0; }).map(function(l){ return l.chave; });
+    var mexeu = false, r0 = id ? docById(t, id) : null, ex = pcvExtra(r0);
+    custom.forEach(function(k){ if(k in dados){ if(dados[k]) ex[k] = dados[k]; else delete ex[k]; delete dados[k]; mexeu = true; } });
+    if(mexeu){
+      var semCol = state.docs.pcv && state.docs.pcv.length && state.docs.pcv[0].etapas_extra === undefined && !state.docLocal.pcv;
+      if(semCol) toast('As datas das etapas novas não foram gravadas: rode o arquivo embarque_pcv_etapas.sql no Supabase.', true);
+      else dados.etapas_extra = ex;
+    }
+    return orig(t, dados, id).then(function(){ pcvExpandir(state.docs.pcv); });
+  };
+})(docsSalvar);
+/* etapa criada depois não vale para processo que já estava concluído ou cancelado */
+etapasAtivas = (function(orig){
+  return function(t, r){
+    var L = orig(t, r);
+    if(t === 'pcv' && r && /Conclu|Cancel/.test(normSt(r.status) || '')) L = L.filter(function(e){ return PCV_FIXAS.indexOf(e[0]) >= 0 || r[e[0]]; });
+    return L;
+  };
+})(etapasAtivas);
+renderDocs = (function(orig){
+  return function(){
+    var ret = orig.apply(this, arguments);
+    var pcv = state.docTipo === 'pcv';
+    ['pcv-bt-etapas', 'pcv-bt-msg'].forEach(function(id){ var b = $(id); if(b) b.style.display = pcv ? '' : 'none'; });
+    return ret;
+  };
+})(renderDocs);
+
+/* ---------- janela "Etapas do processo" ---------- */
+var PE = null;
+function peAbrir(){
+  if(!state.editMode){ toast('Ative o modo de edição para mudar as etapas.', true); return; }
+  PE = pcvEtapasLinhas().map(function(l){ return { chave:l.chave, nome:l.nome, curto:l.curto || l.nome, ordem:l.ordem, ativo:l.ativo !== false, fixa:PCV_FIXAS.indexOf(l.chave) >= 0 }; });
+  $('pe-fundo').classList.add('on'); peDesenhar();
+  setTimeout(function(){ $('pe-novo').focus(); }, 250);
+}
+function peFechar(){ $('pe-fundo').classList.remove('on'); PE = null; }
+function peUso(k){ return (state.docs.pcv || []).filter(function(r){ return r[k]; }).length; }
+function peDesenhar(){
+  $('pe-lista').innerHTML = PE.map(function(l, i){
+    var uso = peUso(l.chave);
+    return '<div class="pe-it' + (l.ativo ? '' : ' off') + '" style="animation-delay:' + i * 0.03 + 's">'
+      + '<span class="pe-n">' + (i + 1) + '</span>'
+      + '<input class="pe-nome" data-i="' + i + '" value="' + esc(l.nome) + '" maxlength="80">'
+      + '<span class="pe-uso" title="Registros com esta etapa concluída">' + (uso ? uso + ' concl.' : '') + '</span>'
+      + '<button type="button" class="pe-b" data-up="' + i + '" title="Subir"' + (i === 0 ? ' disabled' : '') + '>&#9650;</button>'
+      + '<button type="button" class="pe-b" data-down="' + i + '" title="Descer"' + (i === PE.length - 1 ? ' disabled' : '') + '>&#9660;</button>'
+      + '<label class="pe-sw" title="' + (l.ativo ? 'Etapa em uso' : 'Etapa desativada') + '"><input type="checkbox" data-at="' + i + '"' + (l.ativo ? ' checked' : '') + '><i></i></label>'
+      + (l.fixa ? '<span class="pe-fixa" title="Etapa original: pode ser renomeada ou desativada">original</span>' : '<button type="button" class="pe-b pe-del" data-del="' + i + '" title="Remover etapa">&#10005;</button>')
+      + '</div>';
+  }).join('');
+  $('pe-lista').querySelectorAll('.pe-nome').forEach(function(el){ el.oninput = function(){ PE[+el.dataset.i].nome = el.value; }; });
+  $('pe-lista').querySelectorAll('[data-up]').forEach(function(b){ b.onclick = function(){ var i = +b.dataset.up; var x = PE[i]; PE[i] = PE[i - 1]; PE[i - 1] = x; peDesenhar(); }; });
+  $('pe-lista').querySelectorAll('[data-down]').forEach(function(b){ b.onclick = function(){ var i = +b.dataset.down; var x = PE[i]; PE[i] = PE[i + 1]; PE[i + 1] = x; peDesenhar(); }; });
+  $('pe-lista').querySelectorAll('[data-at]').forEach(function(c){ c.onchange = function(){ PE[+c.dataset.at].ativo = c.checked; peDesenhar(); }; });
+  $('pe-lista').querySelectorAll('[data-del]').forEach(function(b){ b.onclick = function(){
+    var i = +b.dataset.del, l = PE[i], uso = peUso(l.chave);
+    if(uso && !b.dataset.conf){ b.dataset.conf = 1; b.classList.add('conf'); toast(uso + ' registro(s) já concluíram esta etapa. Clique de novo para remover (ou apenas desative).'); return; }
+    PE.splice(i, 1); peDesenhar();
+  }; });
+}
+function peAdicionar(){
+  var nome = $('pe-novo').value.trim().replace(/\s+/g, ' ');
+  if(!nome){ $('pe-novo').focus(); return; }
+  if(PE.some(function(l){ return l.nome.trim().toUpperCase() === nome.toUpperCase(); })){ toast('Já existe uma etapa com esse nome.', true); return; }
+  var base = nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 30);
+  PE.push({ chave:'x_' + base + '_' + Math.random().toString(36).slice(2, 6), nome:nome, curto:nome.length > 28 ? nome.slice(0, 28) + '…' : nome, ativo:true, fixa:false });
+  $('pe-novo').value = ''; peDesenhar();
+  var l = $('pe-lista'); l.scrollTop = l.scrollHeight; $('pe-novo').focus();
+}
+function peSalvar(){
+  if(PE.some(function(l){ return !l.nome.trim(); })){ toast('Dê um nome para todas as etapas.', true); return; }
+  if(!PE.some(function(l){ return l.ativo; })){ toast('Deixe pelo menos uma etapa ativa.', true); return; }
+  var linhas = PE.map(function(l, i){ return { chave:l.chave, nome:l.nome.trim(), curto:(l.fixa && l.curto && l.nome.trim() === pcvEtapasLinhas().filter(function(x){ return x.chave === l.chave; }).map(function(x){ return x.nome; })[0]) ? l.curto : (l.nome.trim().length > 28 ? l.nome.trim().slice(0, 28) + '…' : l.nome.trim()), ordem:i + 1, ativo:l.ativo, fixa:l.fixa }; });
+  var antes = pcvEtapasLinhas().map(function(l){ return l.chave; });
+  var removidas = antes.filter(function(k){ return !linhas.some(function(l){ return l.chave === k; }); });
+  loading(true);
+  var p = api('emb_pcv_etapas?on_conflict=chave', { method:'POST', body:linhas, prefer:'resolution=merge-duplicates,return=minimal' });
+  if(removidas.length) p = p.then(function(){ return api('emb_pcv_etapas?chave=in.(' + removidas.map(encodeURIComponent).join(',') + ')', { method:'DELETE' }); });
+  p.then(function(){
+    state.pcvEtapas = linhas; state.pcvEtapasSemTabela = false; pcvAplicarEtapas(); pcvExpandir(state.docs.pcv);
+    peFechar(); toast('Etapas do processo atualizadas.');
+    if(typeof atualizaDocsVisiveis === 'function') atualizaDocsVisiveis(); else renderDocs();
+  }).catch(function(err){
+    toast(/emb_pcv_etapas|schema cache|does not exist|404/i.test(String(err.message)) ? 'Rode antes o arquivo embarque_pcv_etapas.sql no Supabase.' : 'Erro ao salvar: ' + err.message, true);
+  }).then(function(){ loading(false); });
+}
+
+/* ---------- mensagem de situação (para enviar a quem pode ajudar) ---------- */
+var PM = { quem:'todos', concl:true };
+function pmAbrir(){
+  var L = pmProcessos(true);
+  if(!L.length){ toast('Nenhum processo de PCV em andamento.', true); return; }
+  var resp = {}; L.forEach(function(x){ if(x.r.responsavel_atual) resp[x.r.responsavel_atual] = 1; });
+  $('pm-quem').innerHTML = '<option value="todos">Todos em andamento (' + L.length + ')</option>'
+    + '<option value="parados">Parados há mais de ' + PROC_CRITICO + ' dias (' + L.filter(function(x){ return x.p.dias != null && x.p.dias > PROC_CRITICO; }).length + ')</option>'
+    + Object.keys(resp).sort().map(function(k){ return '<option value="resp:' + esc(k) + '">Responsável atual: ' + esc(k) + ' (' + L.filter(function(x){ return x.r.responsavel_atual === k; }).length + ')</option>'; }).join('')
+    + '<optgroup label="Um colaborador">' + L.map(function(x){ return '<option value="id:' + esc(x.r.id) + '">' + esc(x.r.colaborador) + '</option>'; }).join('') + '</optgroup>';
+  var sel = state.docSel && L.some(function(x){ return String(x.r.id) === String(state.docSel); }) ? 'id:' + state.docSel : 'todos';
+  $('pm-quem').value = sel; PM.quem = sel;
+  $('pm-fundo').classList.add('on'); pmGerar();
+}
+function pmFechar(){ $('pm-fundo').classList.remove('on'); }
+function pmProcessos(todos){
+  return (state.docs.pcv || []).map(function(r){ return { r:r, p:procEtapa('pcv', r) }; })
+    .filter(function(x){ return x.p; })
+    .sort(function(a, b){ return (b.p.fim ? -1 : (b.p.dias || 0)) - (a.p.fim ? -1 : (a.p.dias || 0)); });
+}
+function pmTexto(){
+  var L = pmProcessos(), q = PM.quem;
+  if(q === 'parados') L = L.filter(function(x){ return x.p.dias != null && x.p.dias > PROC_CRITICO; });
+  else if(q.indexOf('resp:') === 0) L = L.filter(function(x){ return x.r.responsavel_atual === q.slice(5); });
+  else if(q.indexOf('id:') === 0) L = L.filter(function(x){ return String(x.r.id) === q.slice(3); });
+  if(!L.length) return '';
+  var dia = fmtBR(hoje()), um = L.length === 1;
+  var linhas = [um ? '*PCV - Situação do processo*' : '*PCV - Situação dos processos*', '_Embarque Taboca · atualizado em ' + dia + '_', ''];
+  L.forEach(function(x, i){
+    var r = x.r, p = x.p, et = etapasAtivas('pcv', r), sts = etapasStatusDe(r);
+    var info = [r.funcao, r.cc ? 'CC ' + r.cc : ''].filter(Boolean).join(' · ');
+    linhas.push('*' + (um ? '' : (i + 1) + '. ') + r.colaborador + '*' + (info ? ' (' + info + ')' : ''));
+    if(p.fim) linhas.push('• Todas as etapas concluídas, aguardando finalizar o processo');
+    else {
+      var e = DOCS.pcv.etapas[p.prox] || [], pos = et.indexOf(e);
+      linhas.push('• Etapa atual: *' + p.nome + '* (' + (pos + 1) + ' de ' + et.length + ')' + (p.dias == null ? '' : p.dias === 0 ? ', desde hoje' : ', aguardando há *' + p.dias + ' dia' + (p.dias === 1 ? '' : 's') + '*'));
+      if(e[0] && sts[e[0]]) linhas.push('• Situação: ' + sts[e[0]]);
+      var atras = et.slice(0, pos).filter(function(x2){ return !r[x2[0]]; }).map(function(x2){ return x2[2] || x2[1]; });
+      if(atras.length) linhas.push('• Também pendente: ' + atras.join(', '));
+    }
+    if(r.responsavel_atual) linhas.push('• Com: ' + r.responsavel_atual);
+    if(PM.concl){
+      var feitas = et.filter(function(x2){ return r[x2[0]]; }).map(function(x2){ return (x2[2] || x2[1]) + ' (' + fmtBR(r[x2[0]]).slice(0, 5) + ')'; });
+      if(feitas.length) linhas.push('• Concluídas: ' + feitas.join(', '));
+    }
+    if(p.total != null) linhas.push('• Tempo total no processo: ' + p.total + ' dia' + (p.total === 1 ? '' : 's'));
+    if(r.observacoes) linhas.push('• Obs.: ' + String(r.observacoes).replace(/\s+/g, ' '));
+    linhas.push('');
+  });
+  if(!um){
+    var parados = L.filter(function(x){ return x.p.dias != null && x.p.dias > PROC_CRITICO; }).length;
+    linhas.push('Total: ' + L.length + ' processo' + (L.length === 1 ? '' : 's') + ' em andamento' + (parados ? ', ' + parados + ' parado' + (parados === 1 ? '' : 's') + ' há mais de ' + PROC_CRITICO + ' dias' : '') + '.');
+  }
+  return linhas.join('\n').trim();
+}
+function pmGerar(){
+  PM.quem = $('pm-quem').value; PM.concl = $('pm-concl').checked;
+  var t = pmTexto();
+  $('pm-txt').value = t || 'Nenhum processo nesse filtro.';
+  $('pm-cont').textContent = t ? t.split('\n').filter(function(l){ return /^\*\d+\. |^\*[^P_]/.test(l); }).length + ' colaborador(es)' : '';
+}
+function pmCopiar(){
+  var t = $('pm-txt').value, ok = function(){ toast('Mensagem copiada. É só colar no WhatsApp ou no e-mail.'); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function(){ $('pm-txt').select(); document.execCommand('copy'); ok(); });
+  else { $('pm-txt').select(); document.execCommand('copy'); ok(); }
+}
+function pmWhats(){ window.open('https://wa.me/?text=' + encodeURIComponent($('pm-txt').value), '_blank'); }
+function pmEmail(){ var t = $('pm-txt').value.replace(/\*/g, '').replace(/(^|\n)_(.*)_(\n|$)/g, '$1$2$3'); window.open('mailto:?subject=' + encodeURIComponent('PCV - Situação dos processos') + '&body=' + encodeURIComponent(t), '_blank'); }
+
 </script>
 <!-- ==================== COLABORADORES DA FUNÇÃO (dashboard) ==================== -->
 <div class="overlay" id="dlg-func" onclick="if(event.target===this)closeDlg('dlg-func')">
@@ -7023,6 +7254,27 @@ document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && PROG.
   </div>
 </div>
 <div class="colf" id="colf" role="dialog" aria-label="Filtro da coluna"></div>
+
+<div class="pe-fundo" id="pe-fundo" onmousedown="if(event.target===this)peFechar()">
+  <div class="pe-box">
+    <div class="pe-cab"><b>Etapas do processo de PCV<small>Renomeie, mude a ordem, desative ou crie etapas novas</small></b><button type="button" class="pe-x" onclick="peFechar()">&#10005;</button></div>
+    <div class="pe-corpo">
+      <div id="pe-lista"></div>
+      <div class="pe-add"><input id="pe-novo" placeholder="Nome da nova etapa" maxlength="80" onkeydown="if(event.key==='Enter')peAdicionar()"><button type="button" class="btn" onclick="peAdicionar()">+ Adicionar etapa</button></div>
+    </div>
+    <div class="pe-rod"><span class="flex"></span><button type="button" class="btn" onclick="peFechar()">Cancelar</button><button type="button" class="btn primary" onclick="peSalvar()">Salvar etapas</button></div>
+  </div>
+</div>
+<div class="pe-fundo" id="pm-fundo" onmousedown="if(event.target===this)pmFechar()">
+  <div class="pe-box">
+    <div class="pe-cab"><b>Mensagem de situa&ccedil;&atilde;o da PCV<small>Texto pronto para enviar a quem pode ajudar a andar com os processos</small></b><button type="button" class="pe-x" onclick="pmFechar()">&#10005;</button></div>
+    <div class="pe-corpo">
+      <div class="pm-op"><select id="pm-quem" onchange="pmGerar()"></select><label><input type="checkbox" id="pm-concl" checked onchange="pmGerar()"> Incluir etapas conclu&iacute;das</label><span id="pm-cont"></span></div>
+      <textarea id="pm-txt" spellcheck="false"></textarea>
+    </div>
+    <div class="pe-rod"><span class="flex"></span><button type="button" class="btn" onclick="pmEmail()">&#9993; E-mail</button><button type="button" class="btn pm-wa" onclick="pmWhats()">WhatsApp</button><button type="button" class="btn primary" onclick="pmCopiar()">Copiar mensagem</button></div>
+  </div>
+</div>
 </body>
 </html>
 `;
