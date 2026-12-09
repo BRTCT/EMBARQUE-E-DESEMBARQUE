@@ -1720,6 +1720,32 @@
   .lt-p-sis{color:#4a7a26;} .lt-p-sis.pb{color:#0b6e4f;background:#e2f3ec;}
   .lt-sis[data-v="TABOCA"] button[data-v="TABOCA"],.lt-sis[data-v="PETROBRAS"] button[data-v="PETROBRAS"]{background:#fff;color:#1f3347;box-shadow:0 1px 4px rgba(16,40,70,.14);}
   @media (max-width:900px){ .lt-kpis{grid-template-columns:repeat(2,1fr);} .lt-graf .lt-g2{grid-column:auto;} }
+
+  /* ===== LOGIN DO LINK EXTERNO ===== */
+  .lgx{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(1200px 600px at 10% 0%,#e9f3e1 0%,transparent 60%),radial-gradient(900px 500px at 100% 100%,#fdf1d8 0%,transparent 60%),#f6f8f5;}
+  .lgx.oculto{display:none;}
+  .lgx-box{width:min(400px,100%);background:#fff;border:1px solid #e3e8ee;border-radius:20px;box-shadow:0 30px 70px rgba(16,40,70,.14);padding:28px 26px 22px;animation:lgxIn .5s cubic-bezier(.2,.8,.3,1) both;}
+  @keyframes lgxIn{from{opacity:0;transform:translateY(16px) scale(.98);}to{opacity:1;transform:none;}}
+  .lgx-logo{height:54px;margin:0 auto 10px;width:170px;}
+  .lgx h1{font-size:19px;font-weight:800;color:#1f3347;text-align:center;margin:0 0 2px;}
+  .lgx-sub{font-size:12.5px;color:#7b8a99;text-align:center;margin-bottom:20px;}
+  .lgx-f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;position:relative;}
+  .lgx-f label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6b7a89;}
+  .lgx-f input{height:42px;border:1px solid #dfe2e6;border-radius:11px;padding:0 42px 0 13px;font-size:14px;font-family:inherit;transition:border-color .15s,box-shadow .15s;}
+  .lgx-f input:focus{outline:none;border-color:#4a7a26;box-shadow:0 0 0 3px rgba(74,122,38,.14);}
+  .lgx-olho{position:absolute;right:8px;bottom:6px;border:0;background:transparent;cursor:pointer;font-size:16px;opacity:.5;width:30px;height:30px;}
+  .lgx-olho:hover{opacity:1;}
+  .lgx-bt{width:100%;height:44px;border:0;border-radius:11px;background:linear-gradient(#5a9a2c,#4a7a26);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px;transition:filter .15s,transform .1s;}
+  .lgx-bt:hover:not(:disabled){filter:brightness(1.06);} .lgx-bt:active{transform:scale(.99);} .lgx-bt:disabled{opacity:.6;cursor:default;}
+  .lgx-msg{display:none;background:#fdecea;color:#b3261e;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-bottom:12px;}
+  .lgx-msg.ok{background:#e6f4e8;color:#1f7a34;}
+  .lgx-link{display:block;text-align:center;margin-top:12px;font-size:12.5px;color:#4a7a26;cursor:pointer;background:none;border:0;font-family:inherit;width:100%;}
+  .lgx-link:hover{text-decoration:underline;}
+  .lgx-dica{font-size:12.5px;color:#5a6b7d;line-height:1.5;margin-bottom:14px;}
+  .lgx-rh{margin-top:18px;padding-top:14px;border-top:1px solid #eef1f4;text-align:center;font-size:12.5px;color:#6b7a89;line-height:1.5;}
+  .lgx-wa{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;background:#25d366;border-radius:50%;width:44px;height:44px;box-shadow:0 6px 16px rgba(37,211,102,.35);transition:transform .2s,filter .15s;}
+  .lgx-wa:hover{filter:brightness(1.07);transform:scale(1.08);}
+  .lgx-wa svg{width:24px;height:24px;fill:#fff;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -6216,8 +6242,7 @@ $('f-sit').addEventListener('change', function(){ var a=abaAtual(); if(a && a.vi
   ABAS.lista.push(a); ABAS.ativa=a.id; desenhaAbas();
 })();
 
-load();
-setTimeout(function(){ abrirAvisoVenc(false); }, 400);   // aviso de vencimentos ao abrir
+/* load() e o aviso de vencimentos agora partem do login (ver LOGIN DO LINK EXTERNO no fim) */
 
 // Carregar biblioteca XLSX com múltiplos CDNs (lazy loading)
 var xlsxLoaded = false;
@@ -7887,6 +7912,96 @@ function ltHistExcel(wb, c){
   ws.views = [{ state:'frozen', xSplit:2, ySplit:4 }];
 }
 
+
+
+/* ================= LOGIN DO LINK EXTERNO =================
+   Dentro do Portal (EMB_CFG preenchido) o login é o do Portal e esta tela não aparece.
+   No link externo, só entra quem tem usuário ATIVO na tabela "usuarios" do Portal, com acesso
+   ao ambiente Embarque Taboca (código 11). Mesma senha do Portal (SHA-256 com salt). */
+var LGX_CHAVE = 'emb_link_sessao', LGX_HORAS = 12, LGX_AMB = '11', LGX_REG = null;
+function lgxMsg(t, ok){ var el = $('lgx-msg'); el.textContent = t || ''; el.className = 'lgx-msg' + (ok ? ' ok' : ''); el.style.display = t ? 'block' : 'none'; }
+function lgxEtapa(n){ ['entrar', 'criar', 'esqueci'].forEach(function(k){ $('lgx-e-' + k).style.display = k === n ? '' : 'none'; }); lgxMsg(''); setTimeout(function(){ var p = $('lgx-e-' + n).querySelector('input'); if(p) p.focus(); }, 50); }
+function lgxOlho(id){ var el = $(id); el.type = el.type === 'password' ? 'text' : 'password'; }
+function lgxHash(senha, salt){
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(salt || '') + ':' + String(senha || ''))).then(function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return x.toString(16).padStart(2, '0'); }).join(''); });
+}
+function lgxSalt(){ var b = new Uint8Array(16); crypto.getRandomValues(b); return Array.prototype.map.call(b, function(x){ return x.toString(16).padStart(2, '0'); }).join(''); }
+function lgxPode(r){
+  if(!r || r.status !== 'Ativo') return false;
+  if(r.mqp_exclusivo === 'Sim') return false;
+  if(r.admin === 'Sim') return true;
+  return !Array.isArray(r.ambientes_permitidos) || r.ambientes_permitidos.indexOf(LGX_AMB) >= 0;
+}
+function lgxBuscar(usuario){ return api('usuarios?select=*&usuario=eq.' + encodeURIComponent(usuario) + '&limit=1').then(function(r){ return (r && r[0]) || null; }); }
+function lgxEntrar(){
+  var u = $('lgx-u').value.trim().toLowerCase(), sn = $('lgx-s').value, bt = $('lgx-bt');
+  lgxMsg('');
+  if(!u){ lgxMsg('Informe seu usuário.'); return; }
+  bt.disabled = true; bt.textContent = 'Verificando...';
+  lgxBuscar(u).then(function(r){
+    if(!r || r.status !== 'Ativo'){ lgxMsg('Usuário ou senha inválidos.'); return; }
+    if(!r.senha_hash){ LGX_REG = r; $('lgx-nome').textContent = r.nome || r.usuario; lgxEtapa('criar'); return; }
+    if(!sn){ lgxMsg('Informe sua senha.'); return; }
+    return lgxHash(sn, r.senha_salt).then(function(h){
+      if(h !== r.senha_hash){ lgxMsg('Usuário ou senha inválidos.'); return; }
+      if(!lgxPode(r)){ lgxMsg('Seu usuário não tem acesso ao Embarque e Desembarque. Fale com o RH.'); return; }
+      lgxLiberar(r);
+    });
+  }).catch(function(){ lgxMsg('Não foi possível verificar agora. Confira a internet e tente de novo.'); })
+    .then(function(){ bt.disabled = false; bt.textContent = 'Entrar'; });
+}
+function lgxCriar(){
+  var a = $('lgx-s1').value, b = $('lgx-s2').value, r = LGX_REG;
+  if(!r){ lgxEtapa('entrar'); return; }
+  if(a.length < 6){ lgxMsg('A senha precisa ter pelo menos 6 caracteres.'); return; }
+  if(a !== b){ lgxMsg('As senhas digitadas não são iguais.'); return; }
+  if(!lgxPode(r)){ lgxMsg('Seu usuário não tem acesso ao Embarque e Desembarque. Fale com o RH.'); return; }
+  var salt = lgxSalt();
+  lgxHash(a, salt).then(function(h){
+    return api('usuarios?id=eq.' + r.id + '&senha_hash=is.null', { method:'PATCH', body:{ senha_hash:h, senha_salt:salt }, prefer:'return=representation' });
+  }).then(function(rows){
+    if(!rows || !rows.length){ lgxMsg('Não foi possível criar a senha. Fale com o RH.'); return; }
+    lgxLiberar(rows[0]);
+  }).catch(function(){ lgxMsg('Não foi possível salvar sua senha agora. Tente de novo.'); });
+}
+function lgxLiberar(r, restaurando){
+  EMB_CFG = { usuario:r.usuario, nome:r.nome || r.usuario, externo:true };
+  $('emb-operador').textContent = EMB_CFG.nome;
+  $('emb-logoff').onclick = lgxSair;
+  try{ localStorage.setItem(LGX_CHAVE, JSON.stringify({ id:r.id, usuario:r.usuario, nome:EMB_CFG.nome, expira:Date.now() + LGX_HORAS * 3600e3 })); }catch(e){}
+  if(!restaurando) api('usuarios?id=eq.' + r.id, { method:'PATCH', body:{ ultimo_acesso:new Date().toISOString() } }).catch(function(){});
+  $('lgx').classList.add('oculto');
+  $('lgx-s').value = ''; $('lgx-s1').value = ''; $('lgx-s2').value = ''; LGX_REG = null;
+  lgxIniciarApp();
+}
+function lgxSair(){ try{ localStorage.removeItem(LGX_CHAVE); }catch(e){} location.reload(); }
+var LGX_INICIADO = false;
+function lgxIniciarApp(){
+  if(LGX_INICIADO) return; LGX_INICIADO = true;
+  load();
+  setTimeout(function(){ abrirAvisoVenc(false); }, 400);
+}
+/* sessão expira; ao sair, volta a pedir login */
+setInterval(function(){
+  if(!EMB_CFG || !EMB_CFG.externo) return;
+  var x = null; try{ x = JSON.parse(localStorage.getItem(LGX_CHAVE) || 'null'); }catch(e){}
+  if(!x || x.expira < Date.now()) lgxSair();
+}, 60000);
+function lgxInicio(){
+  if(EMB_CFG){ lgxIniciarApp(); return; }   /* dentro do Portal */
+  var x = null; try{ x = JSON.parse(localStorage.getItem(LGX_CHAVE) || 'null'); }catch(e){}
+  if(x && x.expira > Date.now() && x.usuario){
+    /* confere se o cadastro continua ativo e com acesso */
+    lgxBuscar(x.usuario).then(function(r){ if(lgxPode(r)) lgxLiberar(r, true); else { try{ localStorage.removeItem(LGX_CHAVE); }catch(e){} $('lgx').classList.remove('oculto'); } })
+      .catch(function(){ $('lgx').classList.remove('oculto'); });
+    return;
+  }
+  $('lgx').classList.remove('oculto');
+  setTimeout(function(){ $('lgx-u').focus(); }, 100);
+}
+/* a tela de login fica no fim da página: espera ela existir */
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lgxInicio); else lgxInicio();
+
 </script>
 <!-- ==================== COLABORADORES DA FUNÇÃO (dashboard) ==================== -->
 <div class="overlay" id="dlg-func" onclick="if(event.target===this)closeDlg('dlg-func')">
@@ -8058,6 +8173,33 @@ function ltHistExcel(wb, c){
 <div class="lt-m" id="lt-m" onmousedown="if(event.target===this)ltFecharModal()">
   <div class="lt-m-box"><div class="lt-m-cab"><span id="lt-m-tit"></span><button type="button" class="pe-x" onclick="ltFecharModal()">&#10005;</button></div>
   <div class="lt-m-corpo" id="lt-m-corpo" onkeydown="if(event.key==='Enter'&&event.target.tagName==='INPUT'){var b=document.querySelector('#lt-m-rod .primary');if(b)b.click();}"></div><div class="lt-m-rod" id="lt-m-rod"></div></div>
+</div>
+
+<div class="lgx oculto" id="lgx">
+  <div class="lgx-box">
+    <div class="lgx-logo brand-img" role="img" aria-label="Parente Andrade"></div>
+    <h1>Embarque e Desembarque</h1>
+    <div class="lgx-sub">Entre com seu usuário do Portal Parente Andrade</div>
+    <div class="lgx-msg" id="lgx-msg"></div>
+    <div id="lgx-e-entrar">
+      <div class="lgx-f"><label for="lgx-u">Usuário</label><input id="lgx-u" autocomplete="username" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter')lgxEntrar()"></div>
+      <div class="lgx-f"><label for="lgx-s">Senha</label><input id="lgx-s" type="password" autocomplete="current-password" placeholder="No primeiro acesso, deixe em branco" onkeydown="if(event.key==='Enter')lgxEntrar()"><button type="button" class="lgx-olho" onclick="lgxOlho('lgx-s')" tabindex="-1" title="Mostrar senha">&#128065;</button></div>
+      <button type="button" class="lgx-bt" id="lgx-bt" onclick="lgxEntrar()">Entrar</button>
+      <button type="button" class="lgx-link" onclick="lgxEtapa('esqueci')">Esqueci minha senha</button>
+    </div>
+    <div id="lgx-e-criar" style="display:none">
+      <div class="lgx-dica">Olá, <b id="lgx-nome"></b>. Este é seu primeiro acesso: crie sua senha (mínimo 6 caracteres). Ela vale também para o Portal.</div>
+      <div class="lgx-f"><label for="lgx-s1">Nova senha</label><input id="lgx-s1" type="password" autocomplete="new-password"><button type="button" class="lgx-olho" onclick="lgxOlho('lgx-s1')" tabindex="-1">&#128065;</button></div>
+      <div class="lgx-f"><label for="lgx-s2">Repita a senha</label><input id="lgx-s2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')lgxCriar()"></div>
+      <button type="button" class="lgx-bt" onclick="lgxCriar()">Criar senha e entrar</button>
+      <button type="button" class="lgx-link" onclick="lgxEtapa('entrar')">Voltar</button>
+    </div>
+    <div id="lgx-e-esqueci" style="display:none">
+      <div class="lgx-dica">Para trocar a senha, peça ao RH para liberar uma nova senha no seu cadastro. Depois, entre só com o usuário (senha em branco) e crie a nova.</div>
+      <button type="button" class="lgx-link" onclick="lgxEtapa('entrar')">Voltar</button>
+    </div>
+    <div class="lgx-rh">Não tem cadastro? Entre em contato com o RH:<br><a class="lgx-wa" href="https://wa.me/5592981518159?text=Ol%C3%A1%2C%20preciso%20de%20um%20cadastro%20no%20Controle%20de%20Embarque%20e%20Desembarque.%0AMinha%20fun%C3%A7%C3%A3o%20%C3%A9%3A%20%0ANome%3A%20%0ACC%3A%20" target="_blank" rel="noopener" title="Falar com o RH no WhatsApp" aria-label="Falar com o RH no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a></div>
+  </div>
 </div>
 </body>
 </html>
