@@ -1587,6 +1587,103 @@
   #pm-txt{width:100%;min-height:340px;border:1px solid #dfe2e6;border-radius:11px;padding:12px 13px;font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical;background:#fbfcfd;}
   #pm-cont{font-size:12px;color:#6b7563;}
   .pm-wa{background:#25d366 !important;border-color:#25d366 !important;color:#fff !important;}
+
+  /* ===== LEAD TIME ===== */
+  #view-lt .flex,.lt-m-rod .flex{flex:1;}
+  .lt-corpo{padding:16px 20px 40px;}
+  .lt-vazio{display:flex;flex-direction:column;align-items:center;gap:6px;padding:50px 20px;color:#7b8a99;font-size:13px;text-align:center;animation:pgIn .4s both;}
+  .lt-vazio b{font-size:15px;color:#3d4f61;}
+  .lt-aviso{background:#fff4e5;border:1px solid #f3cf99;color:#8a5300;border-radius:12px;padding:11px 14px;font-size:13px;margin-bottom:14px;}
+  .lt-pastas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px;padding-top:14px;}
+  .lt-pasta{position:relative;text-align:left;border:0;cursor:pointer;font-family:inherit;background:linear-gradient(165deg,#fdf3d6 0%,#f8e3a8 100%);border-radius:4px 16px 16px 16px;padding:22px 20px 16px;min-height:178px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 18px rgba(150,110,20,.14),inset 0 1px 0 rgba(255,255,255,.7);animation:pgIn .45s cubic-bezier(.2,.8,.3,1) both;transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s;}
+  .lt-pasta:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 30px rgba(150,110,20,.22),inset 0 1px 0 rgba(255,255,255,.7);}
+  .lt-aba-p{position:absolute;left:0;top:-13px;width:42%;height:16px;background:#f6dc93;border-radius:10px 14px 0 0;}
+  .lt-p-cc{font-size:34px;font-weight:800;color:#5c4200;letter-spacing:-.5px;line-height:1;}
+  .lt-p-desc{font-size:12px;font-weight:600;color:#8a6a1d;text-transform:uppercase;letter-spacing:.03em;min-height:15px;}
+  .lt-p-nums{display:flex;gap:14px;margin-top:auto;}
+  .lt-p-nums span{display:flex;flex-direction:column;font-size:10.5px;color:#8a6a1d;text-transform:uppercase;letter-spacing:.04em;}
+  .lt-p-nums b{font-size:19px;color:#3f2e00;letter-spacing:0;}
+  .lt-p-barra{position:relative;height:7px;border-radius:7px;background:rgba(92,66,0,.13);overflow:hidden;}
+  .lt-p-barra i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;transition:width .8s cubic-bezier(.2,.8,.3,1);}
+  .lt-p-barra i.c{background:#1272b9;opacity:.55;} .lt-p-barra i.a{background:#2e9e44;}
+  .lt-p-rod{font-size:11.5px;color:#8a6a1d;} .lt-p-rod em{font-style:normal;color:#c0461b;font-weight:700;}
+  .lt-cc-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;animation:pgIn .35s both;}
+  .lt-voltar{width:38px;height:38px;border-radius:11px;border:1px solid #dfe5ec;background:#fff;font-size:18px;cursor:pointer;color:#1f3347;transition:background .15s,transform .15s;}
+  .lt-voltar:hover{background:#f1f4f7;transform:translateX(-2px);}
+  .lt-cc-tit{display:flex;flex-direction:column;} .lt-cc-n{font-size:22px;font-weight:800;color:#1f3347;} .lt-cc-tit span:last-child{font-size:12px;color:#7b8a99;}
+  .lt-bloco{background:#fff;border:1px solid #e3e8ee;border-radius:16px;padding:12px;margin-bottom:16px;box-shadow:0 4px 14px rgba(16,40,70,.05);overflow-x:auto;animation:pgIn .4s both;}
+  .lt-bloco-t,.lt-card-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7b8a99;margin:2px 4px 10px;}
+  .lt-res{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:820px;}
+  .lt-res th{background:#619935;color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;padding:9px 8px;text-align:center;line-height:1.25;}
+  .lt-res th:first-child{border-radius:10px 0 0 0;text-align:left;} .lt-res th:last-child{border-radius:0 10px 0 0;}
+  .lt-res td{padding:8px;text-align:center;border-bottom:1px solid #eef1f4;font-weight:600;color:#3d4f61;}
+  .lt-res td.lt-r-cargo{text-align:left;background:#fdf0e4;color:#1f3347;font-weight:700;} .lt-r-cargo small{font-weight:600;color:#9a7b5a;margin-left:4px;}
+  .lt-res td.lt-r-pend{background:#e7f4e3;color:#2e7d32;} .lt-res td.lt-r-pend.tem{background:#fbe3e0;color:#b3261e;}
+  .lt-res td.lt-r-apto{color:#2e9e44;font-weight:800;}
+  .lt-res tfoot td{font-weight:800;color:#1f3347;background:#f4f6f8;border-bottom:0;} .lt-res tfoot td:first-child{text-align:left;border-radius:0 0 0 10px;} .lt-res tfoot td:last-child{border-radius:0 0 10px 0;}
+  .lt-fn{background:#fff;border:1px solid #e3e8ee;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 14px rgba(16,40,70,.05);overflow:hidden;animation:pgIn .4s both;}
+  .lt-fn-cab{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 14px;border-bottom:1px solid #eef1f4;background:linear-gradient(90deg,#f4f9f0,#fff);}
+  .lt-fn-cab b{font-size:14.5px;color:#1f3347;margin-right:4px;}
+  .lt-chip{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#f1f4f7;color:#5a6b7d;}
+  .lt-chip.c{background:#e3effa;color:#1272b9;} .lt-chip.a{background:#e3f4e6;color:#2e9e44;} .lt-chip.p{background:#fdeee2;color:#c0581b;}
+  .lt-tab-w{overflow-x:auto;}
+  .lt-tab{border-collapse:collapse;font-size:12px;width:100%;}
+  .lt-tab th{position:sticky;top:0;background:#f7f9fb;color:#5a6b7d;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:8px 6px;border-bottom:1px solid #e3e8ee;text-align:left;white-space:nowrap;}
+  .lt-tab td{padding:3px 4px;border-bottom:1px solid #f0f2f5;}
+  .lt-tab tr{transition:background .2s;} .lt-tab tbody tr:hover{background:#fafcfe;}
+  .lt-tab td.lt-num{text-align:center;font-weight:800;color:#1f3347;border-left:4px solid #c9d1da;}
+  .lt-l.k-apto td.lt-num{border-left-color:#2e9e44;} .lt-l.k-falta td.lt-num{border-left-color:#e5a800;} .lt-l.k-solic td.lt-num{border-left-color:#1272b9;} .lt-l.k-naocad td.lt-num{border-left-color:#e07b39;} .lt-l.k-canc{opacity:.5;}
+  .lt-tab td.lt-c{text-align:center;font-weight:700;color:#7b5cc4;}
+  .lt-in{width:100%;height:30px;border:1px solid transparent;border-radius:7px;background:transparent;padding:0 6px;font-size:12px;font-family:inherit;color:#1f3347;transition:border-color .15s,background .15s;}
+  .lt-in:hover:not(:disabled){border-color:#e2e6eb;background:#fff;}
+  .lt-in:focus{outline:none;border-color:#4a7a26;background:#fff;box-shadow:0 0 0 3px rgba(74,122,38,.12);}
+  .lt-in:disabled{color:#3d4f61;opacity:1;-webkit-appearance:none;appearance:none;}
+  .lt-nome{font-weight:700;}
+  .lt-in.lt-cor{font-weight:800;border-radius:999px;padding:0 10px;font-size:11.5px;letter-spacing:.02em;transition:background .25s,color .25s;}
+  .lt-in.lt-cor-r{background:#fde4e1;color:#c0271d;border-color:#f6c3bd;}
+  .lt-in.lt-cor-g{background:#dff3e3;color:#1f7a34;border-color:#b9e2c2;}
+  .lt-in.lt-cor-a{background:#fff1d1;color:#9a6700;border-color:#f3dc9e;}
+  .lt-in.lt-cor-n{background:#eceff2;color:#6b7785;}
+  .lt-in.lt-cor:disabled{opacity:1;}
+  .lt-filtro{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+  .lt-filtro label{font-size:11px;font-weight:700;text-transform:uppercase;color:#7b8a99;letter-spacing:.06em;}
+  .lt-filtro select{height:36px;border:1px solid #dfe5ec;border-radius:10px;padding:0 10px;font-family:inherit;font-size:12.5px;min-width:220px;background:#fff;}
+  .lt-leg{font-size:11.5px;color:#7b8a99;margin:-6px 4px 0;}
+  .lt-kpis{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:12px;margin-bottom:14px;}
+  .lt-kpi{position:relative;overflow:hidden;background:#fff;border:1px solid #e3e8ee;border-radius:16px;padding:13px 16px;display:flex;flex-direction:column;gap:2px;box-shadow:0 4px 14px rgba(16,40,70,.05);animation:pgIn .45s cubic-bezier(.2,.8,.3,1) both;}
+  .lt-kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--k);}
+  .lt-kpi::after{content:'';position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--k);opacity:.08;}
+  .lt-kpi span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7b8a99;}
+  .lt-kpi b{font-size:28px;font-weight:800;color:var(--k);line-height:1.15;} .lt-kpi small{font-size:11.5px;color:#7b8a99;}
+  .lt-graf{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px;}
+  .lt-graf .lt-g2{grid-column:span 2;}
+  .lt-card{background:#fff;border:1px solid #e3e8ee;border-radius:16px;padding:12px 14px;box-shadow:0 4px 14px rgba(16,40,70,.05);animation:pgIn .45s both;min-width:0;}
+  .lt-cv{position:relative;}
+  .lt-abertas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;}
+  .lt-abertas div{display:flex;flex-direction:column;border:1px solid #eef1f4;border-radius:11px;padding:9px 12px;position:relative;}
+  .lt-abertas b{font-size:12.5px;color:#1f3347;} .lt-abertas span{font-size:11px;color:#7b8a99;} .lt-abertas em{position:absolute;right:12px;top:12px;font-style:normal;font-weight:800;font-size:13px;}
+  .lt-m{position:fixed;inset:0;background:rgba(15,20,25,.45);backdrop-filter:blur(3px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .lt-m.on{opacity:1;pointer-events:auto;}
+  .lt-m-box{background:#fff;border-radius:16px;width:min(520px,100%);box-shadow:0 30px 70px rgba(0,0,0,.28);transform:translateY(12px) scale(.98);transition:transform .28s cubic-bezier(.2,.8,.3,1);overflow:hidden;}
+  .lt-m.on .lt-m-box{transform:none;}
+  .lt-m-cab{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid #eee;font-size:16px;font-weight:700;color:#1f3347;}
+  .lt-m-cab span{flex:1;}
+  .lt-m-corpo{padding:16px 20px;display:flex;flex-direction:column;gap:12px;}
+  .lt-m-rod{display:flex;gap:8px;padding:12px 20px;border-top:1px solid #eee;}
+  .lt-f{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;}
+  .lt-f label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6b7a89;}
+  .lt-f input,.lt-f select{height:38px;border:1px solid #dfe2e6;border-radius:9px;padding:0 11px;font-size:13.5px;font-family:inherit;background:#fff;}
+  .lt-f input:focus,.lt-f select:focus{outline:none;border-color:#4a7a26;box-shadow:0 0 0 3px rgba(74,122,38,.12);}
+  .lt-f2{display:flex;gap:10px;flex-wrap:wrap;}
+  .lt-dica{font-size:12px;color:#7b8a99;}
+  .lt-sn{align-self:flex-start;} .lt-sn button{min-width:70px;}
+  .lt-sn[data-v="S"] button[data-v="S"]{background:#fff;color:#1f7a34;box-shadow:0 1px 4px rgba(16,40,70,.14);}
+  .lt-sn[data-v="N"] button[data-v="N"]{background:#fff;color:#c0271d;box-shadow:0 1px 4px rgba(16,40,70,.14);}
+  .lt-p-tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .lt-p-ni,.lt-p-sis{font-size:10.5px;font-weight:700;color:#b35a12;background:rgba(255,255,255,.65);border-radius:999px;padding:2px 9px;}
+  .lt-p-sis{color:#4a7a26;} .lt-p-sis.pb{color:#0b6e4f;background:#e2f3ec;}
+  .lt-sis[data-v="TABOCA"] button[data-v="TABOCA"],.lt-sis[data-v="PETROBRAS"] button[data-v="PETROBRAS"]{background:#fff;color:#1f3347;box-shadow:0 1px 4px rgba(16,40,70,.14);}
+  @media (max-width:900px){ .lt-kpis{grid-template-columns:repeat(2,1fr);} .lt-graf .lt-g2{grid-column:auto;} }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -1637,6 +1734,7 @@
         <div class="tree-kids">
           <span class="leaf" onclick="goBrowse('todos')">Controle Geral</span>
           <span class="leaf" onclick="progMostrar()">Programa&ccedil;&otilde;es</span>
+          <span class="leaf" onclick="ltMostrar()">Lead Time</span>
         </div>
         <div class="tree-parent closed" onclick="toggleTree(this)"><span class="caret">&#9660;</span>Consultas (3)</div>
         <div class="tree-kids">
@@ -1707,6 +1805,7 @@
         <div class="home-links">
           <a onclick="goBrowse('todos')">Controle Geral</a>
           <a onclick="progMostrar()">Programa&ccedil;&otilde;es</a>
+          <a onclick="ltMostrar()">Lead Time</a>
         </div>
       </div>
       <div class="home-sec">
@@ -1854,6 +1953,22 @@
     </div>
 
     <!-- ===== CRACHÁ CRÍTICO: CURSOS (NRs) POR COLABORADOR ===== -->
+    <!-- ===== LEAD TIME: VAGAS POR CC E FUNÇÃO ===== -->
+    <div id="view-lt" class="pg" style="display:none;">
+      <div class="pg-topo">
+        <div class="pg-tit">
+          <div class="crumb">Embarque e Desembarque &gt; Lead Time</div>
+          <h1>Lead Time</h1>
+        </div>
+        <div class="pg-filtros">
+          <button type="button" class="btn" onclick="goHome()" title="Voltar para as outras rotinas">&#8592; Voltar</button>
+          <div class="pg-seg"><button type="button" data-lt-aba="pastas" onclick="ltAba('pastas')">Pastas</button><button type="button" data-lt-aba="resumo" onclick="ltAba('resumo')">Resumo por fun&ccedil;&atilde;o</button><button type="button" data-lt-aba="dash" onclick="ltAba('dash')">Dashboard</button></div>
+          <button type="button" class="btn" onclick="ltRecarregar()" title="Atualizar">&#8635;</button>
+          <button type="button" class="btn primary" id="lt-incluir-cc" onclick="ltFormCC()">+ Incluir CC</button>
+        </div>
+      </div>
+      <div class="lt-corpo" id="lt-corpo"></div>
+    </div>
     <!-- ===== PROGRAMAÇÕES: EMBARQUES E DESEMBARQUES POR CC ===== -->
     <div id="view-prog" class="pg" style="display:none;">
       <div class="pg-topo">
@@ -7108,6 +7223,486 @@ function pmCopiar(){
 function pmWhats(){ window.open('https://wa.me/?text=' + encodeURIComponent($('pm-txt').value), '_blank'); }
 function pmEmail(){ var t = $('pm-txt').value.replace(/\*/g, '').replace(/(^|\n)_(.*)_(\n|$)/g, '$1$2$3'); window.open('mailto:?subject=' + encodeURIComponent('PCV - Situação dos processos') + '&body=' + encodeURIComponent(t), '_blank'); }
 
+
+/* ================= LEAD TIME (vagas por CC e função) =================
+   emb_lt_cc (CC) > emb_lt_funcoes (função + nº de vagas) > emb_lt_vagas (uma linha por vaga).
+   Ao pôr o nome na vaga, o colaborador também é cadastrado no Controle de Embarque. */
+var LT = { cc:[], fn:[], vg:[], aba:'pastas', ccSel:null, filtroCC:'', filtroFn:'', ok:false, semTabela:false, graf:{} };
+var LT_RAINBOW = ['NÃO CADASTRADO', 'CADASTRO SOLICITADO', 'CADASTRADO'];
+var LT_SIT = ['ABERTA', 'FECHADA', 'CANCELADA'];
+var LT_TIPO = ['EXTERNA', 'INTERNA', 'TRANSFERÊNCIA'];
+var LT_ASO = ['APTO', 'INAPTO', 'PENDENTE', 'AGENDADO'];
+var LT_COLS = [
+  { k:'numero', l:'Vaga', w:46, ro:true },
+  { k:'situacao', l:'Situação', w:108, sel:LT_SIT },
+  { k:'nome', l:'Nome', w:230, nome:true },
+  { k:'data_cadastro_rainbow', l:'Cadastro Atlas', w:128, data:true },
+  { k:'cc_taboca', l:'CC Taboca', w:110 },
+  { k:'rainbow', l:'Atlas', w:205, sel:LT_RAINBOW, padrao:'NÃO CADASTRADO' },
+  { k:'documentos', l:'Documentos pendentes', w:140, lista:'lt-dl-doc' },
+  { k:'integracao', l:'Integração Taboca', w:130, lista:'lt-dl-int' },
+  { k:'tipo_contratacao', l:'Tipo de contratação', w:130, sel:LT_TIPO },
+  { k:'cc_origem', l:'CC origem', w:90 },
+  { k:'regime', l:'Regime', w:78, lista:'lt-dl-reg' },
+  { k:'data_admissao', l:'Data admissão', w:128, data:true },
+  { k:'aso', l:'ASO', w:135, sel:LT_ASO, padrao:'PENDENTE' },
+  { k:'previsao_embarque', l:'Prev. embarque', w:128, data:true },
+  { k:'data_abertura', l:'Abertura da vaga', w:128, data:true },
+  { k:'_lt', l:'Lead time', w:78, ro:true },
+  { k:'obs', l:'Observações', w:180 }
+];
+var LT_CAT = [
+  ['apto', 'Apto p/ embarcar', '#2e9e44'],
+  ['falta', 'Cadastrado, com pendência', '#e5a800'],
+  ['solic', 'Cadastro solicitado', '#1272b9'],
+  ['naocad', 'Não cadastrado no Atlas', '#e07b39'],
+  ['pend', 'Pendente de contratação', '#c9d1da']
+];
+function ltNorm(s){ return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s+/g, ' ').trim(); }
+function ltOkTxt(v){ v = ltNorm(v); return !v || /^(APTO|APROVAD|OK|REALIZAD|CONCLU|SIM|NAO HA|NENHUM)/.test(v); }
+/* em que ponto a vaga está */
+function ltCat(v){
+  if(v.situacao === 'CANCELADA') return null;
+  if(!v.nome) return 'pend';
+  var r = ltNorm(v.rainbow);
+  if(!r || r === 'NAO CADASTRADO') return 'naocad';
+  if(r === 'CADASTRO SOLICITADO') return 'solic';
+  return (ltNorm(v.aso) === 'APTO' && ltOkTxt(v.documentos) && ltOkTxt(v.integracao)) ? 'apto' : 'falta';
+}
+function ltLead(v){
+  if(!v.data_abertura) return null;
+  var fim = v.previsao_embarque || hoje();
+  return Math.max(0, diffDays(v.data_abertura, fim));
+}
+function ltApi(p, o){ return api(p, o); }
+function ltCarregar(){
+  return Promise.all([
+    ltApi('emb_lt_cc?select=*&order=cc.asc'), ltApi('emb_lt_funcoes?select=*&order=ordem.asc,id.asc'), ltApi('emb_lt_vagas?select=*&order=numero.asc')
+  ]).then(function(r){ LT.cc = r[0] || []; LT.fn = r[1] || []; LT.vg = r[2] || []; LT.ok = true; LT.semTabela = false; })
+    .catch(function(e){ LT.semTabela = true; LT.ok = true; console.warn('[LEAD TIME]', e.message); });
+}
+function ltMostrar(){
+  escondeTodasViews();
+  $('view-lt').style.display = 'flex';
+  if(!LT.ok){ $('lt-corpo').innerHTML = '<div class="lt-vazio">Carregando...</div>'; ltCarregar().then(ltRender); }
+  else ltRender();
+}
+function ltRecarregar(){ loading(true); ltCarregar().then(function(){ loading(false); ltRender(); }); }
+function ltAba(a){ LT.aba = a; if(a !== 'pastas') LT.ccSel = null; ltRender(); }
+function ltFnDoCC(ccId, todas){ return LT.fn.filter(function(f){ return f.cc_id === ccId && (todas || LT.aba !== 'pastas' || !LT.filtroFn || ltNorm(f.funcao) === LT.filtroFn); }).sort(function(a, b){ return (a.ordem || 0) - (b.ordem || 0) || a.id - b.id; }); }
+function ltVgDaFn(fnId){ return LT.vg.filter(function(v){ return v.funcao_id === fnId; }).sort(function(a, b){ return a.numero - b.numero; }); }
+function ltCCDe(id){ return LT.cc.filter(function(c){ return c.id === id; })[0]; }
+function ltFnDe(id){ return LT.fn.filter(function(f){ return f.id === id; })[0]; }
+function ltResumo(vagas){
+  var o = { vagas:0, contr:0, pend:0, naocad:0, cad:0, solic:0, apto:0, falta:0, lt:[] };
+  vagas.forEach(function(v){
+    var c = ltCat(v); if(!c) return;
+    o.vagas++;
+    if(c === 'pend'){ o.pend++; return; }
+    o.contr++;
+    if(c === 'naocad') o.naocad++; else { o.cad++; if(c === 'solic') o.solic++; if(c === 'apto') o.apto++; if(c === 'falta') o.falta++; }
+    var l = ltLead(v); if(l != null) o.lt.push(l);
+  });
+  o.ltMedio = o.lt.length ? Math.round(o.lt.reduce(function(a, b){ return a + b; }, 0) / o.lt.length) : null;
+  return o;
+}
+function ltEdit(){ return !!state.editMode; }
+
+/* ---------- desenho ---------- */
+/* sistema do CC: TABOCA (Atlas / Integração Taboca) ou PETROBRAS (PRESTSERV / Integração EDMAN) */
+var LT_SIS = { TABOCA:{ cad:'Atlas', integ:'Integração Taboca', cc:'CC Taboca' }, PETROBRAS:{ cad:'PRESTSERV', integ:'Integração EDMAN', cc:'CC Petrobras' }, MISTO:{ cad:'Atlas/PRESTSERV', integ:'Integração Taboca/EDMAN', cc:'CC cliente' } };
+LT.rot = LT_SIS.TABOCA;
+function ltSisDe(c){ return c && c.sistema === 'PETROBRAS' ? 'PETROBRAS' : 'TABOCA'; }
+function ltRotDe(ccs){ var t = {}; ccs.forEach(function(c){ t[ltSisDe(c)] = 1; }); var k = Object.keys(t); return LT_SIS[k.length === 1 ? k[0] : (k.length ? 'MISTO' : 'TABOCA')]; }
+function ltR(txt, rot){
+  rot = rot || LT.rot; if(rot === LT_SIS.TABOCA) return txt;
+  return String(txt).replace(/Integração Taboca/g, rot.integ).replace(/INTEGRAÇÃO TABOCA/g, rot.integ.toUpperCase()).replace(/CC Taboca/g, rot.cc).replace(/CC TABOCA/g, rot.cc.toUpperCase())
+    .replace(/\bAtlas\b/g, rot.cad).replace(/\bATLAS\b/g, rot.cad.toUpperCase());
+}
+function ltCCsContexto(){
+  if(LT.aba === 'pastas') return LT.ccSel ? [ltCCDe(LT.ccSel)].filter(Boolean) : LT.cc;
+  return LT.cc.filter(function(c){ return !LT.filtroCC || String(c.id) === LT.filtroCC; });
+}
+function ltRender(){
+  LT.rot = ltRotDe(ltCCsContexto());
+  document.querySelectorAll('#view-lt [data-lt-aba]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lt-aba') === LT.aba); });
+  var aviso = LT.semTabela ? '<div class="lt-aviso">As tabelas do Lead Time ainda não existem no banco. Rode o arquivo <b>embarque_lead_time.sql</b> no SQL Editor do Supabase.</div>' : '';
+  if(LT.aba === 'pastas' && LT.ccSel) $('lt-corpo').innerHTML = aviso + ltR(ltTelaCC(LT.ccSel));
+  else if(LT.aba === 'pastas') $('lt-corpo').innerHTML = aviso + ltTelaPastas();
+  else if(LT.aba === 'resumo') $('lt-corpo').innerHTML = aviso + ltR(ltTelaResumo());
+  else { $('lt-corpo').innerHTML = aviso + ltR(ltTelaDash()); ltGraficos(); }
+  $('lt-incluir-cc').style.display = (LT.aba === 'pastas' && !LT.ccSel) ? '' : 'none';
+}
+function ltTelaPastas(){
+  if(!LT.cc.length) return '<div class="lt-vazio"><b>Nenhum CC no Lead Time.</b><span>Clique em <b>+ Incluir CC</b> para começar.</span></div>';
+  var lista = LT.cc.filter(function(c){ return ltFnDoCC(c.id).length > 0 || !LT.filtroFn; });
+  if(!lista.length) return ltFiltroFn() + '<div class="lt-vazio"><b>Nenhum CC com essa função.</b></div>';
+  return ltFiltroFn() + '<div class="lt-pastas">' + lista.slice().sort(function(a, b){ return String(a.cc).localeCompare(String(b.cc), 'pt-BR', { numeric:true }); }).map(function(c, i){
+    var fs = ltFnDoCC(c.id), vs = []; fs.forEach(function(f){ vs = vs.concat(ltVgDaFn(f.id)); });
+    var r = ltResumo(vs), pct = r.vagas ? Math.round(100 * r.contr / r.vagas) : 0, pa = r.vagas ? Math.round(100 * r.apto / r.vagas) : 0;
+    var desc = c.descricao || ccDesc(c.cc) || '';
+    return '<button type="button" class="lt-pasta" style="animation-delay:' + i * 60 + 'ms" onclick="LT.ccSel=' + c.id + ';ltRender()">'
+      + '<span class="lt-aba-p"></span><span class="lt-p-cc">' + esc(c.cc) + '</span><span class="lt-p-desc">' + esc(desc || 'Centro de custo') + '</span>' + '<span class="lt-p-tags"><span class="lt-p-sis' + (ltSisDe(c) === 'PETROBRAS' ? ' pb' : '') + '">Sistema ' + (ltSisDe(c) === 'PETROBRAS' ? 'Petrobras' : 'Taboca') + '</span>' + (c.integrar_embarque === false ? '<span class="lt-p-ni">Não integra com Embarque</span>' : '') + '</span>'
+      + '<span class="lt-p-nums"><span><b>' + r.vagas + '</b>vagas</span><span><b>' + r.contr + '</b>contratados</span><span><b>' + r.apto + '</b>aptos</span></span>'
+      + '<span class="lt-p-barra"><i class="c" style="width:' + pct + '%"></i><i class="a" style="width:' + pa + '%"></i></span>'
+      + '<span class="lt-p-rod">' + fs.length + (fs.length === 1 ? ' função' : ' funções') + ' · ' + pct + '% preenchido' + (r.pend ? ' · <em>' + r.pend + ' pendente' + (r.pend === 1 ? '' : 's') + '</em>' : '') + '</span></button>';
+  }).join('') + '</div>';
+}
+function ltTabelaResumo(fs, comCC){
+  var tot = { vagas:0, contr:0, pend:0, naocad:0, cad:0, solic:0, apto:0 };
+  var linhas = fs.map(function(f){
+    var r = ltResumo(ltVgDaFn(f.id)); for(var k in tot) tot[k] += r[k];
+    var c = ltCCDe(f.cc_id);
+    return '<tr><td class="lt-r-cargo">' + esc(f.funcao) + (comCC && c ? ' <small>CC ' + esc(c.cc) + '</small>' : '') + '</td><td>' + r.vagas + '</td><td>' + r.contr + '</td><td class="lt-r-pend' + (r.pend ? ' tem' : '') + '">' + r.pend + '</td><td>' + r.naocad + '</td><td>' + r.cad + '</td><td>' + r.solic + '</td><td class="lt-r-apto">' + r.apto + '</td></tr>';
+  }).join('');
+  return '<table class="lt-res"><thead><tr><th>Cargo</th><th>A contratar</th><th>Contratados</th><th>Pendente de contratação</th><th>Não cadastrado no Atlas</th><th>Cadastrado no Atlas</th><th>Cadastro solicitado no Atlas</th><th>Apto p/ embarcar</th></tr></thead><tbody>' + linhas
+    + '</tbody><tfoot><tr><td>Total</td><td>' + tot.vagas + '</td><td>' + tot.contr + '</td><td>' + tot.pend + '</td><td>' + tot.naocad + '</td><td>' + tot.cad + '</td><td>' + tot.solic + '</td><td>' + tot.apto + '</td></tr></tfoot></table>';
+}
+function ltTelaCC(ccId){
+  var c = ltCCDe(ccId); if(!c){ LT.ccSel = null; return ltTelaPastas(); }
+  var fs = ltFnDoCC(ccId), ed = ltEdit();
+  var h = '<div class="lt-cc-cab"><button type="button" class="lt-voltar" onclick="LT.ccSel=null;ltRender()" title="Voltar às pastas">&#8592;</button>'
+    + '<div class="lt-cc-tit"><span class="lt-cc-n">CC ' + esc(c.cc) + '</span><span>' + esc(c.descricao || ccDesc(c.cc) || '') + (c.cc_taboca ? ' · CC Taboca ' + esc(c.cc_taboca) : '') + ' · Sistema ' + (ltSisDe(c) === 'PETROBRAS' ? 'Petrobras' : 'Taboca') + (c.integrar_embarque === false ? ' · <b style="color:#b35a12">não integra com Embarque</b>' : '') + '</span></div><div class="flex"></div>'
+    + (ed ? '<button type="button" class="btn" onclick="ltFormCC(' + c.id + ')">Editar CC</button><button type="button" class="btn" onclick="ltExcluirCC(' + c.id + ')">Excluir CC</button>' : '')
+    + '<button type="button" class="btn" onclick="ltExcel(' + c.id + ')">&#11015; Excel</button>'
+    + '<button type="button" class="btn primary" onclick="ltFormFuncao(' + c.id + ')">+ Incluir função</button></div>' + ltFiltroFn();
+  if(!fs.length && LT.filtroFn) return h + '<div class="lt-vazio"><b>Este CC não tem essa função.</b></div>';
+  if(!fs.length) return h + '<div class="lt-vazio"><b>Nenhuma função neste CC.</b><span>Clique em <b>+ Incluir função</b> e informe o nome e a quantidade de vagas.</span></div>';
+  fs.forEach(function(f, i){
+    var vs = ltVgDaFn(f.id), r = ltResumo(vs);
+    h += '<section class="lt-fn" style="animation-delay:' + i * 50 + 'ms"><div class="lt-fn-cab"><b>' + esc(f.funcao) + '</b><span class="lt-chip">' + r.vagas + ' vaga' + (r.vagas === 1 ? '' : 's') + '</span><span class="lt-chip c">' + r.contr + ' contratado' + (r.contr === 1 ? '' : 's') + '</span><span class="lt-chip a">' + r.apto + ' apto' + (r.apto === 1 ? '' : 's') + '</span>' + (r.pend ? '<span class="lt-chip p">' + r.pend + ' pendente' + (r.pend === 1 ? '' : 's') + '</span>' : '')
+      + '<div class="flex"></div>' + (ed ? '<button type="button" class="btn" onclick="ltFormFuncao(' + c.id + ',' + f.id + ')">Editar</button><button type="button" class="btn" onclick="ltExcluirFuncao(' + f.id + ')">Excluir</button>' : '') + '</div>'
+      + '<div class="lt-tab-w"><table class="lt-tab"><thead><tr>' + LT_COLS.map(function(k){ return '<th style="min-width:' + k.w + 'px">' + esc(k.l) + '</th>'; }).join('') + '</tr></thead><tbody>'
+      + vs.map(function(v){ return ltLinha(v, ed); }).join('') + '</tbody></table></div></section>';
+  });
+  return h + ltDatalists();
+}
+/* destaque: vermelho = pendente, verde = ok */
+function ltCor(k, val){
+  var v = ltNorm(val); if(!v) return '';
+  var m = { situacao:{ 'ABERTA':'r', 'FECHADA':'g', 'CANCELADA':'n' },
+    rainbow:{ 'NAO CADASTRADO':'r', 'CADASTRO SOLICITADO':'a', 'CADASTRADO':'g' },
+    aso:{ 'PENDENTE':'r', 'INAPTO':'r', 'AGENDADO':'a', 'APTO':'g' } }[k];
+  return m && m[v] ? ' lt-cor lt-cor-' + m[v] : '';
+}
+function ltLinha(v, ed){
+  var cat = ltCat(v);
+  return '<tr class="lt-l ' + (cat ? 'k-' + cat : 'k-canc') + '" data-v="' + v.id + '">' + LT_COLS.map(function(k){
+    var val = v[k.k];
+    if(k.k === 'numero') return '<td class="lt-num">' + val + '</td>';
+    if(k.k === '_lt'){ var l = ltLead(v); return '<td class="lt-c" title="Dias da abertura da vaga até a previsão de embarque (ou até hoje)">' + (l == null ? '-' : l + 'd') + '</td>'; }
+    var dis = ed ? '' : ' disabled';
+    if(k.padrao && !val) val = k.padrao;
+    if(k.sel) return '<td><select class="lt-in' + ltCor(k.k, val) + '" data-k="' + k.k + '"' + dis + '>' + (k.padrao ? '' : '<option value=""></option>') + k.sel.map(function(o){ return '<option' + (ltNorm(o) === ltNorm(val) ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('')
+      + (val && !k.sel.some(function(o){ return ltNorm(o) === ltNorm(val); }) ? '<option selected>' + esc(val) + '</option>' : '') + '</select></td>';
+    if(k.data) return '<td><input type="date" class="lt-in" data-k="' + k.k + '" value="' + esc(val || '') + '"' + dis + '></td>';
+    return '<td><input class="lt-in' + (k.nome ? ' lt-nome' : '') + '" data-k="' + k.k + '" value="' + esc(val || '') + '"' + (k.nome ? ' list="lt-dl-col" placeholder="Nome do colaborador"' : k.lista ? ' list="' + k.lista + '"' : '') + dis + '></td>';
+  }).join('') + '</tr>';
+}
+function ltDatalists(){
+  var nomes = {}; (state.colabs || []).forEach(function(c){ if(c.nome) nomes[c.nome] = 1; });
+  return '<datalist id="lt-dl-col">' + Object.keys(nomes).sort().map(function(n){ return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>'
+    + '<datalist id="lt-dl-doc"><option value="APTO"><option value="PENDENTE"><option value="TODOS"><option value="INTEGRAÇÃO"></datalist>'
+    + '<datalist id="lt-dl-int"><option value="APROVADO"><option value="PENDENTE"><option value="AGENDADO"></datalist>'
+    + '<datalist id="lt-dl-reg"><option value="12X8"><option value="14X14"><option value="7X7"><option value="28X28"><option value="ADM"></datalist>';
+}
+function ltTelaResumo(){
+  var fs = LT.fn.filter(function(f){ return !LT.filtroCC || String(f.cc_id) === LT.filtroCC; }).sort(function(a, b){ var ca = ltCCDe(a.cc_id) || {}, cb = ltCCDe(b.cc_id) || {}; return String(ca.cc).localeCompare(String(cb.cc), 'pt-BR', { numeric:true }) || (a.ordem || 0) - (b.ordem || 0); });
+  return ltFiltroCC() + (fs.length ? '<div class="lt-bloco">' + ltTabelaResumo(fs, !LT.filtroCC) + '</div><div class="lt-leg">Apto p/ embarcar: cadastrado no Atlas, ASO apto, sem documentos pendentes e integração aprovada.</div>' : '<div class="lt-vazio"><b>Nenhuma função cadastrada.</b></div>');
+}
+function ltFiltroFn(){
+  var nomes = {}; LT.fn.forEach(function(f){ nomes[ltNorm(f.funcao)] = f.funcao; });
+  var ks = Object.keys(nomes).sort();
+  if(LT.filtroFn && !nomes[LT.filtroFn]) LT.filtroFn = '';
+  return '<div class="lt-filtro"><label>Função</label><select onchange="LT.filtroFn=this.value;ltRender()"><option value="">Todas as funções</option>' + ks.map(function(k){ return '<option value="' + esc(k) + '"' + (k === LT.filtroFn ? ' selected' : '') + '>' + esc(nomes[k]) + '</option>'; }).join('') + '</select>'
+    + (LT.filtroFn ? '<button type="button" class="btn" onclick="LT.filtroFn=\'\';ltRender()">Limpar</button>' : '') + '</div>';
+}
+function ltFiltroCC(){
+  return '<div class="lt-filtro"><label>CC</label><select onchange="LT.filtroCC=this.value;ltRender()"><option value="">Todos os CC</option>' + LT.cc.map(function(c){ return '<option value="' + c.id + '"' + (String(c.id) === LT.filtroCC ? ' selected' : '') + '>' + esc(c.cc) + (c.descricao ? ' - ' + esc(c.descricao) : '') + '</option>'; }).join('') + '</select>'
+    + (LT.aba === 'resumo' ? '<div class="flex"></div><button type="button" class="btn" onclick="ltExcel(LT.filtroCC?+LT.filtroCC:null)">&#11015; Excel</button>' : '') + '</div>';
+}
+
+/* ---------- dashboard ---------- */
+function ltVagasFiltro(){ var ids = {}; LT.fn.forEach(function(f){ if(!LT.filtroCC || String(f.cc_id) === LT.filtroCC) ids[f.id] = 1; }); return LT.vg.filter(function(v){ return ids[v.funcao_id]; }); }
+function ltTelaDash(){
+  var vs = ltVagasFiltro(), r = ltResumo(vs), pct = r.vagas ? Math.round(100 * r.contr / r.vagas) : 0, pa = r.vagas ? Math.round(100 * r.apto / r.vagas) : 0;
+  var abertas = vs.filter(function(v){ return ltCat(v) === 'pend' && v.data_abertura; }).map(function(v){ return { v:v, d:diffDays(v.data_abertura, hoje()) }; }).sort(function(a, b){ return b.d - a.d; }).slice(0, 6);
+  var kp = [['Vagas', r.vagas, 'a contratar', '#1f3347'], ['Contratados', r.contr, pct + '% das vagas', '#1272b9'], ['Pendentes de contratação', r.pend, r.vagas ? (100 - pct) + '% das vagas' : '', '#e07b39'], ['Aptos p/ embarcar', r.apto, pa + '% das vagas', '#2e9e44'], ['Lead time médio', r.ltMedio == null ? '-' : r.ltMedio + 'd', 'abertura até embarque', '#7b5cc4']];
+  return ltFiltroCC() + '<div class="lt-kpis">' + kp.map(function(k, i){ return '<div class="lt-kpi" style="--k:' + k[3] + ';animation-delay:' + i * 50 + 'ms"><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; }).join('') + '</div>'
+    + '<div class="lt-graf"><div class="lt-card lt-g2"><div class="lt-card-t">Situação das vagas por função</div><div class="lt-cv" style="height:' + Math.max(240, 46 * ltFnsFiltro().length + 60) + 'px"><canvas id="lt-g-fn"></canvas></div></div>'
+    + '<div class="lt-card"><div class="lt-card-t">Situação geral</div><div class="lt-cv" style="height:280px"><canvas id="lt-g-pizza"></canvas></div></div></div>'
+    + '<div class="lt-graf"><div class="lt-card"><div class="lt-card-t">Cadastro no sistema Atlas' + ltAtlasPct(vs) + '</div><div class="lt-cv" style="height:280px"><canvas id="lt-g-atlas"></canvas></div></div>'
+    + '<div class="lt-card lt-g2"><div class="lt-card-t">Cadastro no Atlas por função</div><div class="lt-cv" style="height:' + Math.max(240, 40 * ltFnsFiltro().length + 70) + 'px"><canvas id="lt-g-atlasfn"></canvas></div></div></div>'
+    + '<div class="lt-graf"><div class="lt-card"><div class="lt-card-t">Preenchimento por CC</div><div class="lt-cv" style="height:260px"><canvas id="lt-g-cc"></canvas></div></div>'
+    + '<div class="lt-card"><div class="lt-card-t">Lead time médio por função (dias)</div><div class="lt-cv" style="height:260px"><canvas id="lt-g-lt"></canvas></div></div>'
+    + '<div class="lt-card"><div class="lt-card-t">Previsão de embarque</div><div class="lt-cv" style="height:260px"><canvas id="lt-g-prev"></canvas></div></div></div>'
+    + '<div class="lt-card"><div class="lt-card-t">Vagas abertas há mais tempo</div>' + (abertas.length ? '<div class="lt-abertas">' + abertas.map(function(x){ var f = ltFnDe(x.v.funcao_id) || {}, c = ltCCDe(f.cc_id) || {}; return '<div><b>' + esc(f.funcao || '') + '</b><span>CC ' + esc(c.cc || '') + ' · vaga ' + x.v.numero + '</span><em style="color:' + (x.d > 30 ? '#d9433b' : x.d > 15 ? '#e07b39' : '#1272b9') + '">' + x.d + ' dia' + (x.d === 1 ? '' : 's') + '</em></div>'; }).join('') + '</div>' : '<div class="lt-vazio" style="padding:18px">Nenhuma vaga aberta.</div>') + '</div>';
+}
+var LT_ATLAS = [['NAO CADASTRADO', 'Não cadastrado', '#d9433b'], ['CADASTRO SOLICITADO', 'Cadastro solicitado', '#e5a800'], ['CADASTRADO', 'Cadastrado', '#2e9e44']];
+function ltAtlasDe(v){ var r = ltNorm(v.rainbow); return r === 'CADASTRADO' || r === 'CADASTRO SOLICITADO' ? r : 'NAO CADASTRADO'; }
+function ltContratadas(vs){ return vs.filter(function(v){ return v.nome && v.situacao !== 'CANCELADA'; }); }
+function ltAtlasPct(vs){ var c = ltContratadas(vs); if(!c.length) return ''; var n = c.filter(function(v){ return ltAtlasDe(v) === 'CADASTRADO'; }).length; return ' <span style="float:right;color:#2e9e44;text-transform:none;letter-spacing:0;font-size:12px">' + n + ' de ' + c.length + ' cadastrados (' + Math.round(100 * n / c.length) + '%)</span>'; }
+function ltFnsFiltro(){ return LT.fn.filter(function(f){ return !LT.filtroCC || String(f.cc_id) === LT.filtroCC; }); }
+function ltGrafico(id, cfg){
+  if(typeof Chart === 'undefined') return;
+  if(typeof ChartDataLabels !== 'undefined'){ try{ Chart.register(ChartDataLabels); }catch(e){} }
+  if(LT.graf[id]){ try{ LT.graf[id].destroy(); }catch(e){} }
+  var el = $(id); if(!el) return;
+  LT.graf[id] = new Chart(el.getContext('2d'), cfg);
+}
+function ltGraficos(){
+  var fs = ltFnsFiltro(), vs = ltVagasFiltro();
+  var DL = { color:'#fff', font:{ weight:'bold', size:11 }, formatter:function(v){ return v ? v : ''; } };
+  /* por função, empilhado */
+  ltGrafico('lt-g-fn', { type:'bar', data:{ labels:fs.map(function(f){ var c = ltCCDe(f.cc_id); return f.funcao + (LT.filtroCC || !c ? '' : ' (' + c.cc + ')'); }),
+      datasets:LT_CAT.map(function(k){ return { label:ltR(k[1]), backgroundColor:k[2], borderRadius:4, data:fs.map(function(f){ return ltVgDaFn(f.id).filter(function(v){ return ltCat(v) === k[0]; }).length; }), datalabels:k[0] === 'pend' ? Object.assign({}, DL, { color:'#45505c' }) : DL }; }) },
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, animation:{ duration:900 }, scales:{ x:{ stacked:true, ticks:{ precision:0 }, grid:{ color:'#eef1f4' } }, y:{ stacked:true, grid:{ display:false } } }, plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12, font:{ size:11 } } }, datalabels:DL } } });
+  /* rosca */
+  var cont = LT_CAT.map(function(k){ return vs.filter(function(v){ return ltCat(v) === k[0]; }).length; }), tot = cont.reduce(function(a, b){ return a + b; }, 0);
+  ltGrafico('lt-g-pizza', { type:'doughnut', data:{ labels:LT_CAT.map(function(k){ return ltR(k[1]); }), datasets:[{ data:cont, backgroundColor:LT_CAT.map(function(k){ return k[2]; }), borderWidth:2, borderColor:'#fff' }] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'58%', animation:{ animateRotate:true, duration:1000 }, plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12, font:{ size:11 } } },
+      datalabels:{ color:function(c){ return c.dataIndex === 4 ? '#45505c' : '#fff'; }, font:{ weight:'bold', size:12 }, formatter:function(v){ return v && tot ? v + ' (' + Math.round(100 * v / tot) + '%)' : ''; } } } } });
+  /* Atlas: rosca + por função (só vagas com colaborador) */
+  var cv = ltContratadas(vs), ca = LT_ATLAS.map(function(k){ return cv.filter(function(v){ return ltAtlasDe(v) === k[0]; }).length; });
+  ltGrafico('lt-g-atlas', { type:'doughnut', data:{ labels:LT_ATLAS.map(function(k){ return k[1]; }), datasets:[{ data:ca, backgroundColor:LT_ATLAS.map(function(k){ return k[2]; }), borderWidth:2, borderColor:'#fff' }] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'58%', animation:{ animateRotate:true, duration:1000 }, plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12, font:{ size:11 } } },
+      datalabels:{ color:'#fff', font:{ weight:'bold', size:12 }, formatter:function(v){ return v && cv.length ? v + ' (' + Math.round(100 * v / cv.length) + '%)' : ''; } } } } });
+  ltGrafico('lt-g-atlasfn', { type:'bar', data:{ labels:fs.map(function(f){ var c = ltCCDe(f.cc_id); return f.funcao + (LT.filtroCC || !c ? '' : ' (' + c.cc + ')'); }),
+      datasets:LT_ATLAS.map(function(k){ return { label:k[1], backgroundColor:k[2], borderRadius:4, data:fs.map(function(f){ return ltContratadas(ltVgDaFn(f.id)).filter(function(v){ return ltAtlasDe(v) === k[0]; }).length; }) }; }) },
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, animation:{ duration:900 }, scales:{ x:{ stacked:true, ticks:{ precision:0 }, grid:{ color:'#eef1f4' } }, y:{ stacked:true, grid:{ display:false } } }, plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12, font:{ size:11 } } }, datalabels:DL } } });
+  /* por CC */
+  var ccs = LT.cc.filter(function(c){ return !LT.filtroCC || String(c.id) === LT.filtroCC; });
+  var rc = ccs.map(function(c){ var v2 = []; ltFnDoCC(c.id).forEach(function(f){ v2 = v2.concat(ltVgDaFn(f.id)); }); return ltResumo(v2); });
+  ltGrafico('lt-g-cc', { type:'bar', data:{ labels:ccs.map(function(c){ return 'CC ' + c.cc; }), datasets:[
+      { label:'Vagas', data:rc.map(function(r){ return r.vagas; }), backgroundColor:'#c9d1da', borderRadius:6, datalabels:Object.assign({}, DL, { color:'#45505c', anchor:'end', align:'top' }) },
+      { label:'Contratados', data:rc.map(function(r){ return r.contr; }), backgroundColor:'#1272b9', borderRadius:6, datalabels:Object.assign({}, DL, { anchor:'end', align:'top', color:'#1272b9' }) },
+      { label:'Aptos', data:rc.map(function(r){ return r.apto; }), backgroundColor:'#2e9e44', borderRadius:6, datalabels:Object.assign({}, DL, { anchor:'end', align:'top', color:'#2e9e44' }) }] },
+    options:{ responsive:true, maintainAspectRatio:false, layout:{ padding:{ top:18 } }, scales:{ y:{ beginAtZero:true, grace:'12%', ticks:{ precision:0 }, grid:{ color:'#eef1f4' } }, x:{ grid:{ display:false } } }, plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12, font:{ size:11 } } } } } });
+  /* lead time por função */
+  var lf = fs.map(function(f){ return { f:f, r:ltResumo(ltVgDaFn(f.id)) }; }).filter(function(x){ return x.r.ltMedio != null; }).sort(function(a, b){ return b.r.ltMedio - a.r.ltMedio; }).slice(0, 10);
+  ltGrafico('lt-g-lt', { type:'bar', data:{ labels:lf.map(function(x){ return x.f.funcao; }), datasets:[{ label:'Dias', data:lf.map(function(x){ return x.r.ltMedio; }), backgroundColor:lf.map(function(x){ return x.r.ltMedio > 30 ? '#d9433b' : x.r.ltMedio > 15 ? '#e07b39' : '#7b5cc4'; }), borderRadius:5 }] },
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, scales:{ x:{ beginAtZero:true, grid:{ color:'#eef1f4' } }, y:{ grid:{ display:false }, ticks:{ font:{ size:10.5 } } } }, plugins:{ legend:{ display:false }, datalabels:{ anchor:'end', align:'right', color:'#1f3347', font:{ weight:'bold', size:11 }, formatter:function(v){ return v + 'd'; } } }, layout:{ padding:{ right:30 } } } });
+  /* previsão de embarque */
+  var pv = {}; vs.forEach(function(v){ if(v.previsao_embarque && v.nome && v.situacao !== 'CANCELADA') pv[v.previsao_embarque] = (pv[v.previsao_embarque] || 0) + 1; });
+  var dts = Object.keys(pv).sort().slice(-12);
+  ltGrafico('lt-g-prev', { type:'bar', data:{ labels:dts.map(function(d){ return fmtBR(d).slice(0, 5); }), datasets:[{ label:'Colaboradores', data:dts.map(function(d){ return pv[d]; }), backgroundColor:dts.map(function(d){ return d < hoje() ? '#9aa6b2' : '#1272b9'; }), borderRadius:6 }] },
+    options:{ responsive:true, maintainAspectRatio:false, layout:{ padding:{ top:18 } }, scales:{ y:{ beginAtZero:true, grace:'12%', ticks:{ precision:0 }, grid:{ color:'#eef1f4' } }, x:{ grid:{ display:false } } }, plugins:{ legend:{ display:false }, datalabels:{ anchor:'end', align:'top', color:'#1f3347', font:{ weight:'bold', size:11 } } } } });
+}
+
+/* ---------- edição na tabela ---------- */
+document.addEventListener('change', function(e){
+  var el = e.target; if(!el.classList || !el.classList.contains('lt-in')) return;
+  var tr = el.closest('tr[data-v]'); if(!tr) return;
+  ltSalvarCampo(+tr.getAttribute('data-v'), el.getAttribute('data-k'), el.value, el);
+});
+function ltSalvarCampo(id, k, valor, el){
+  if(!ltEdit()){ toast('Modo de edição desativado.', true); return; }
+  var v = LT.vg.filter(function(x){ return x.id === id; })[0]; if(!v) return;
+  valor = String(valor || '').trim();
+  if(['nome', 'cc_taboca', 'documentos', 'integracao', 'regime', 'cc_origem'].indexOf(k) >= 0) valor = valor.replace(/\s+/g, ' ').toUpperCase();
+  var dados = {}; dados[k] = valor === '' ? null : valor;
+  if(k === 'nome'){
+    if(dados.nome && (!v.situacao || v.situacao === 'ABERTA')) dados.situacao = 'FECHADA';
+    if(!dados.nome && v.situacao === 'FECHADA'){ dados.situacao = 'ABERTA'; dados.colaborador_id = null; }
+  }
+  var nomeAntes = v.nome;
+  ltApi('emb_lt_vagas?id=eq.' + id, { method:'PATCH', body:dados, prefer:'return=representation' }).then(function(rows){
+    Object.assign(v, (rows && rows[0]) || dados);
+    if(k === 'nome' && dados.nome && dados.nome !== nomeAntes) return ltLigarColaborador(v);
+  }).then(function(){ ltAtualizarLinha(v); })
+    .catch(function(err){ toast('Erro ao salvar: ' + err.message, true); });
+}
+function ltAtualizarLinha(v){
+  var tr = document.querySelector('#view-lt tr[data-v="' + v.id + '"]');
+  if(tr){ var novo = document.createElement('tbody'); novo.innerHTML = ltLinha(v, ltEdit()); tr.parentNode.replaceChild(novo.firstChild, tr); }
+  /* números do cabeçalho e do resumo */
+  var foco = document.activeElement && document.activeElement.closest ? document.activeElement.closest('tr[data-v]') : null;
+  var rolagem = $('view-lt').scrollTop;
+  if(!foco){ ltRender(); $('view-lt').scrollTop = rolagem; }
+}
+/* nome na vaga = cadastro no Controle de Embarque (se ainda não existir) */
+function ltLigarColaborador(v){
+  var f = ltFnDe(v.funcao_id) || {}, c = ltCCDe(f.cc_id) || {};
+  if(c.integrar_embarque === false) return Promise.resolve();
+  var ja = (state.colabs || []).filter(function(x){ return ltNorm(x.nome) === ltNorm(v.nome); })[0];
+  if(ja){
+    toast(v.nome + ' já está no Controle de Embarque: vaga ligada ao cadastro.');
+    return ltApi('emb_lt_vagas?id=eq.' + v.id, { method:'PATCH', body:{ colaborador_id:String(ja.id) } }).then(function(){ v.colaborador_id = String(ja.id); });
+  }
+  var m = String(v.regime || '').toUpperCase().match(/^(\d+)\s*X\s*(\d+)$/), N = m ? +m[1] : 12, M = m ? +m[2] : 8;
+  var payload = { nome:v.nome, cc:c.cc ? String(c.cc) : null, funcao:(f.funcao || '').toUpperCase() || null, escala:N + 'x' + M, dias_embarcado:N, dias_folga:M, observacoes:'Incluído pela rotina Lead Time' };
+  return api('emb_colaboradores', { method:'POST', body:payload, prefer:'return=representation' }).then(function(rows){
+    var novo = rows && rows[0]; if(!novo) return;
+    (state.colabs = state.colabs || []).push(novo);
+    try{ registrarHist(novo.id, payload.nome, 'Colaborador incluído', 'Pela rotina Lead Time · CC ' + (payload.cc || '-') + ' · ' + (payload.funcao || '-'), null, payload); }catch(e){}
+    toast(v.nome + ' também foi cadastrado no Controle de Embarque.');
+    return ltApi('emb_lt_vagas?id=eq.' + v.id, { method:'PATCH', body:{ colaborador_id:String(novo.id) } }).then(function(){ v.colaborador_id = String(novo.id); });
+  }).catch(function(err){ toast('A vaga foi salva, mas não deu para cadastrar no Controle de Embarque: ' + err.message, true); });
+}
+
+/* ---------- janelas: CC e função ---------- */
+function ltModal(titulo, corpo, botoes){
+  $('lt-m-tit').textContent = titulo; $('lt-m-corpo').innerHTML = corpo; $('lt-m-rod').innerHTML = '<div class="flex"></div><button type="button" class="btn" onclick="ltFecharModal()">Cancelar</button>' + botoes;
+  $('lt-m').classList.add('on');
+  setTimeout(function(){ var p = $('lt-m-corpo').querySelector('input'); if(p) p.focus(); }, 200);
+}
+function ltFecharModal(){ $('lt-m').classList.remove('on'); }
+function ltFormCC(id){
+  if(!ltEdit()){ toast('Ative o modo de edição para incluir ou alterar.', true); return; }
+  var c = id ? ltCCDe(id) : {};
+  var ccs = {}; (state.colabs || []).forEach(function(x){ if(x.cc) ccs[x.cc] = 1; });
+  ltModal(id ? 'Editar CC' : 'Incluir CC',
+    '<div class="lt-f"><label>Número do CC *</label><input id="lt-f-cc" list="lt-dl-cc" value="' + esc(c.cc || '') + '" placeholder="Ex.: 1245"><datalist id="lt-dl-cc">' + Object.keys(ccs).sort().map(function(k){ return '<option value="' + esc(k) + '">'; }).join('') + '</datalist></div>'
+    + '<div class="lt-f"><label>Descrição</label><input id="lt-f-desc" value="' + esc(c.descricao || '') + '" placeholder="Ex.: MON E DESM - TABOCA"></div>'
+    + '<div class="lt-f"><label id="lt-f-cct-l">CC Taboca</label><input id="lt-f-cct" value="' + esc(c.cc_taboca || '') + '" placeholder="Ex.: IPTG.26.2077"></div>'
+    + '<div class="lt-f"><label>Sistema</label><div class="pg-seg lt-sn lt-sis" id="lt-f-sis" data-v="' + ltSisDe(c) + '">'
+    + '<button type="button" data-v="TABOCA" onclick="ltFormSis(\'TABOCA\')">Sistema Taboca</button><button type="button" data-v="PETROBRAS" onclick="ltFormSis(\'PETROBRAS\')">Sistema Petrobras</button></div>'
+    + '<span class="lt-dica" id="lt-f-sis-d"></span></div>'
+    + '<div class="lt-f"><label>Integrar com Embarque e Desembarque</label><div class="pg-seg lt-sn" id="lt-f-int" data-v="' + (c.integrar_embarque === false ? 'N' : 'S') + '">'
+    + '<button type="button" data-v="S" onclick="this.parentNode.setAttribute(\'data-v\',\'S\')">Sim</button><button type="button" data-v="N" onclick="this.parentNode.setAttribute(\'data-v\',\'N\')">Não</button></div>'
+    + '<span class="lt-dica">Com <b>Não</b>, os nomes colocados nas vagas deste CC não são cadastrados no Controle de Embarque e Desembarque.</span></div>',
+    '<button type="button" class="btn primary" onclick="ltSalvarCC(' + (id || 'null') + ')">Salvar</button>');
+  ltFormSis(ltSisDe(c));
+  $('lt-f-cc').addEventListener('input', function(){ $('lt-f-desc').placeholder = ccDesc(this.value.trim()) || 'Ex.: MON E DESM - TABOCA'; });
+}
+function ltFormSis(v){
+  $('lt-f-sis').setAttribute('data-v', v); var r = LT_SIS[v];
+  $('lt-f-cct-l').textContent = r.cc; $('lt-f-cct').placeholder = v === 'PETROBRAS' ? 'Ex.: contrato / CC Petrobras' : 'Ex.: IPTG.26.2077';
+  $('lt-f-sis-d').innerHTML = 'Colunas: <b>' + r.cad + '</b> e <b>' + r.integ + '</b>.';
+}
+function ltSalvarCC(id){
+  var cc = $('lt-f-cc').value.trim().toUpperCase(), d = { cc:cc, descricao:($('lt-f-desc').value.trim() || ccDesc(cc) || '').toUpperCase() || null, cc_taboca:$('lt-f-cct').value.trim().toUpperCase() || null, integrar_embarque:$('lt-f-int').getAttribute('data-v') !== 'N', sistema:$('lt-f-sis').getAttribute('data-v') };
+  if(!cc){ toast('Informe o número do CC.', true); return; }
+  if(LT.cc.some(function(x){ return String(x.cc) === cc && x.id !== id; })){ toast('Esse CC já está no Lead Time.', true); return; }
+  loading(true);
+  (id ? ltApi('emb_lt_cc?id=eq.' + id, { method:'PATCH', body:d, prefer:'return=representation' }) : ltApi('emb_lt_cc', { method:'POST', body:d, prefer:'return=representation' }))
+    .then(function(rows){ var r = rows && rows[0]; if(id){ Object.assign(ltCCDe(id), r || d); } else if(r){ LT.cc.push(r); LT.ccSel = r.id; } LT.semTabela = false; ltFecharModal(); toast(id ? 'CC alterado.' : 'CC ' + cc + ' incluído.'); ltRender(); })
+    .catch(function(err){ toast(/sistema/i.test(err.message) ? 'Rode antes o arquivo embarque_lead_time_sistema.sql no Supabase.' : /integrar_embarque/i.test(err.message) ? 'Rode antes o arquivo embarque_lead_time_integrar.sql no Supabase.' : /emb_lt|schema cache|404/i.test(err.message) ? 'Rode antes o arquivo embarque_lead_time.sql no Supabase.' : 'Erro ao salvar: ' + err.message, true); })
+    .then(function(){ loading(false); });
+}
+function ltExcluirCC(id){
+  var c = ltCCDe(id), n = 0; ltFnDoCC(id, true).forEach(function(f){ n += ltVgDaFn(f.id).length; });
+  confirmDlg('Excluir o CC <b>' + esc(c.cc) + '</b> do Lead Time, com ' + ltFnDoCC(id, true).length + ' função(ões) e ' + n + ' vaga(s)? Os colaboradores continuam no Controle de Embarque.', function(){
+    loading(true);
+    ltApi('emb_lt_cc?id=eq.' + id, { method:'DELETE' }).then(function(){
+      var fids = ltFnDoCC(id, true).map(function(f){ return f.id; });
+      LT.vg = LT.vg.filter(function(v){ return fids.indexOf(v.funcao_id) < 0; }); LT.fn = LT.fn.filter(function(f){ return f.cc_id !== id; }); LT.cc = LT.cc.filter(function(x){ return x.id !== id; });
+      LT.ccSel = null; toast('CC excluído do Lead Time.'); ltRender();
+    }).catch(function(err){ toast('Erro ao excluir: ' + err.message, true); }).then(function(){ loading(false); });
+  });
+}
+function ltFormFuncao(ccId, fnId){
+  if(!ltEdit()){ toast('Ative o modo de edição para incluir ou alterar.', true); return; }
+  var f = fnId ? ltFnDe(fnId) : {}, c = ltCCDe(ccId);
+  var nomes = {}; (state.colabs || []).forEach(function(x){ if(x.funcao) nomes[x.funcao] = 1; }); LT.fn.forEach(function(x){ nomes[x.funcao] = 1; });
+  var qt = fnId ? ltVgDaFn(fnId).length : 1;
+  ltModal(fnId ? 'Editar função' : 'Incluir função no CC ' + c.cc,
+    '<div class="lt-f"><label>Nome da função *</label><input id="lt-f-fn" list="lt-dl-fn" value="' + esc(f.funcao || '') + '" placeholder="Ex.: OFICIAL DE SERV. GERAIS"><datalist id="lt-dl-fn">' + Object.keys(nomes).sort().map(function(k){ return '<option value="' + esc(k) + '">'; }).join('') + '</datalist></div>'
+    + '<div class="lt-f2"><div class="lt-f"><label>Quantidade de vagas *</label><input id="lt-f-qt" type="number" min="1" max="500" value="' + qt + '"></div>'
+    + (fnId ? '' : '<div class="lt-f"><label>Regime</label><input id="lt-f-reg" list="lt-dl-reg2" value="12X8"><datalist id="lt-dl-reg2"><option value="12X8"><option value="14X14"><option value="7X7"><option value="28X28"><option value="ADM"></datalist></div>'
+      + '<div class="lt-f"><label>Tipo de contratação</label><select id="lt-f-tipo"><option></option>' + LT_TIPO.map(function(t){ return '<option' + (t === 'EXTERNA' ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>') + '</div>'
+    + (fnId ? '<div class="lt-dica">Para diminuir, só saem vagas vazias (sem nome), começando pelas últimas.</div>' : ''),
+    '<button type="button" class="btn primary" onclick="ltSalvarFuncao(' + ccId + ',' + (fnId || 'null') + ')">' + (fnId ? 'Salvar' : 'Criar vagas') + '</button>');
+}
+function ltSalvarFuncao(ccId, fnId){
+  var nome = $('lt-f-fn').value.trim().replace(/\s+/g, ' ').toUpperCase(), qt = parseInt($('lt-f-qt').value, 10);
+  if(!nome){ toast('Informe o nome da função.', true); return; }
+  if(!(qt >= 1)){ toast('Informe a quantidade de vagas.', true); return; }
+  if(LT.fn.some(function(x){ return x.cc_id === ccId && ltNorm(x.funcao) === ltNorm(nome) && x.id !== fnId; })){ toast('Essa função já está neste CC.', true); return; }
+  var c = ltCCDe(ccId);
+  loading(true);
+  var p;
+  if(!fnId){
+    var ordem = ltFnDoCC(ccId, true).length + 1, reg = $('lt-f-reg').value.trim().toUpperCase() || null, tipo = $('lt-f-tipo').value || null;
+    p = ltApi('emb_lt_funcoes', { method:'POST', body:{ cc_id:ccId, funcao:nome, ordem:ordem }, prefer:'return=representation' }).then(function(rows){
+      var f = rows[0]; LT.fn.push(f);
+      var vagas = []; for(var i = 1; i <= qt; i++) vagas.push({ funcao_id:f.id, numero:i, situacao:'ABERTA', rainbow:'NÃO CADASTRADO', aso:'PENDENTE', cc_taboca:c.cc_taboca || null, regime:reg, tipo_contratacao:tipo, data_abertura:hoje() });
+      return ltApi('emb_lt_vagas', { method:'POST', body:vagas, prefer:'return=representation' }).then(function(vs){ LT.vg = LT.vg.concat(vs || []); toast(nome + ': ' + qt + ' vaga' + (qt === 1 ? '' : 's') + ' criada' + (qt === 1 ? '' : 's') + '.'); });
+    });
+  } else {
+    var f = ltFnDe(fnId), vs = ltVgDaFn(fnId), atual = vs.length;
+    p = ltApi('emb_lt_funcoes?id=eq.' + fnId, { method:'PATCH', body:{ funcao:nome } }).then(function(){ f.funcao = nome; });
+    if(qt > atual){
+      var base = vs.length ? vs[vs.length - 1] : {}, novas = [];
+      for(var i = atual + 1; i <= qt; i++) novas.push({ funcao_id:fnId, numero:i, situacao:'ABERTA', rainbow:'NÃO CADASTRADO', aso:'PENDENTE', cc_taboca:c.cc_taboca || null, regime:base.regime || null, tipo_contratacao:base.tipo_contratacao || null, data_abertura:hoje() });
+      p = p.then(function(){ return ltApi('emb_lt_vagas', { method:'POST', body:novas, prefer:'return=representation' }); }).then(function(r){ LT.vg = LT.vg.concat(r || []); });
+    } else if(qt < atual){
+      var tirar = vs.slice().reverse().filter(function(v){ return !v.nome; }).slice(0, atual - qt);
+      if(tirar.length < atual - qt){ loading(false); toast('Só dá para tirar vagas sem nome. Esta função tem ' + vs.filter(function(v){ return v.nome; }).length + ' vaga(s) preenchida(s).', true); return; }
+      var ids = tirar.map(function(v){ return v.id; });
+      p = p.then(function(){ return ltApi('emb_lt_vagas?id=in.(' + ids.join(',') + ')', { method:'DELETE' }); }).then(function(){
+        LT.vg = LT.vg.filter(function(v){ return ids.indexOf(v.id) < 0; });
+        /* renumera */
+        var rest = ltVgDaFn(fnId), ps = [];
+        rest.forEach(function(v, i){ if(v.numero !== i + 1){ v.numero = i + 1; ps.push(ltApi('emb_lt_vagas?id=eq.' + v.id, { method:'PATCH', body:{ numero:i + 1 } })); } });
+        return Promise.all(ps);
+      });
+    }
+    p = p.then(function(){ toast('Função atualizada.'); });
+  }
+  p.then(function(){ ltFecharModal(); ltRender(); })
+    .catch(function(err){ toast(/emb_lt|schema cache|404/i.test(err.message) ? 'Rode antes o arquivo embarque_lead_time.sql no Supabase.' : 'Erro ao salvar: ' + err.message, true); })
+    .then(function(){ loading(false); });
+}
+function ltExcluirFuncao(fnId){
+  var f = ltFnDe(fnId), n = ltVgDaFn(fnId).filter(function(v){ return v.nome; }).length;
+  confirmDlg('Excluir a função <b>' + esc(f.funcao) + '</b> e suas ' + ltVgDaFn(fnId).length + ' vaga(s)' + (n ? ' (' + n + ' com nome)' : '') + '? Os colaboradores continuam no Controle de Embarque.', function(){
+    loading(true);
+    ltApi('emb_lt_funcoes?id=eq.' + fnId, { method:'DELETE' }).then(function(){
+      LT.vg = LT.vg.filter(function(v){ return v.funcao_id !== fnId; }); LT.fn = LT.fn.filter(function(x){ return x.id !== fnId; });
+      toast('Função excluída.'); ltRender();
+    }).catch(function(err){ toast('Erro ao excluir: ' + err.message, true); }).then(function(){ loading(false); });
+  });
+}
+
+/* ---------- Excel ---------- */
+function ltExcel(ccId){
+  var ccs = LT.cc.filter(function(c){ return !ccId || c.id === ccId; });
+  if(!ccs.length){ toast('Nenhum CC para exportar.', true); return; }
+  loading(true);
+  carregarExcelJS().then(function(){
+    var wb = new ExcelJS.Workbook(), VERDE = 'FF619935', CINZA = 'FFF2F4F6', borda = { top:{ style:'thin', color:{ argb:'FFBFC7CF' } }, left:{ style:'thin', color:{ argb:'FFBFC7CF' } }, bottom:{ style:'thin', color:{ argb:'FFBFC7CF' } }, right:{ style:'thin', color:{ argb:'FFBFC7CF' } } };
+    /* resumo */
+    var rotR = ltRotDe(ccs);
+    var wr = wb.addWorksheet('Resumo'), cab = ['CARGO', 'CC', 'A CONTRATAR', 'CONTRATADOS', 'PENDENTE DE CONTRATAÇÃO', 'NÃO CADASTRADO NO ATLAS', 'CADASTRADO NO ATLAS', 'CADASTRO SOLICITADO NO ATLAS', 'APTO P/ EMBARCAR'].map(function(t){ return ltR(t, rotR); });
+    wr.addRow(cab).eachCell(function(c){ c.font = { bold:true, color:{ argb:'FFFFFFFF' } }; c.fill = { type:'pattern', pattern:'solid', fgColor:{ argb:VERDE } }; c.alignment = { horizontal:'center', vertical:'middle', wrapText:true }; c.border = borda; });
+    wr.getRow(1).height = 32; [38, 10, 13, 13, 16, 18, 16, 20, 15].forEach(function(w, i){ wr.getColumn(i + 1).width = w; });
+    var tot = [0, 0, 0, 0, 0, 0, 0];
+    ccs.forEach(function(c){ ltFnDoCC(c.id, true).forEach(function(f){
+      var r = ltResumo(ltVgDaFn(f.id)), vals = [r.vagas, r.contr, r.pend, r.naocad, r.cad, r.solic, r.apto]; vals.forEach(function(v, i){ tot[i] += v; });
+      var row = wr.addRow([f.funcao, c.cc].concat(vals));
+      row.eachCell(function(cl, i){ cl.border = borda; if(i > 1) cl.alignment = { horizontal:'center' }; });
+      row.getCell(1).fill = { type:'pattern', pattern:'solid', fgColor:{ argb:'FFF8B88B' } };
+      row.getCell(5).fill = { type:'pattern', pattern:'solid', fgColor:{ argb:r.pend ? 'FFF6C9C4' : 'FFC6E5C0' } };
+    }); });
+    var rt = wr.addRow(['TOTAL', ''].concat(tot)); rt.eachCell(function(c, i){ c.font = { bold:true }; c.border = borda; if(i > 1) c.alignment = { horizontal:'center' }; });
+    /* uma aba por CC, com um bloco por função */
+    ccs.forEach(function(c){
+      var ws = wb.addWorksheet(('CC ' + c.cc).slice(0, 30)), cols = LT_COLS.filter(function(k){ return k.k !== '_lt'; });
+      cols.forEach(function(k, i){ ws.getColumn(i + 1).width = Math.max(10, Math.round(k.w / 7)); });
+      ws.getColumn(cols.length + 1).width = 11;
+      ltFnDoCC(c.id, true).forEach(function(f, fi){
+        if(fi) ws.addRow([]);
+        var h = ws.addRow(cols.map(function(k){ return k.k === 'situacao' ? f.funcao : ltR(k.l, ltRotDe([c])).toUpperCase(); }).concat(['LEAD TIME']));
+        h.eachCell(function(cl){ cl.font = { bold:true, color:{ argb:'FFFFFFFF' } }; cl.fill = { type:'pattern', pattern:'solid', fgColor:{ argb:VERDE } }; cl.alignment = { horizontal:'center', vertical:'middle', wrapText:true }; cl.border = borda; });
+        h.height = 30;
+        ltVgDaFn(f.id).forEach(function(v, vi){
+          var row = ws.addRow(cols.map(function(k){ var x = v[k.k]; if(k.data) return x ? fmtBR(x) : ''; if(k.k === 'situacao') return x ? 'VAGA ' + x : ''; return x == null ? '' : x; }).concat([ltLead(v) == null ? '' : ltLead(v)]));
+          row.eachCell({ includeEmpty:true }, function(cl, i){ cl.border = borda; if(vi % 2) cl.fill = { type:'pattern', pattern:'solid', fgColor:{ argb:CINZA } }; if(i !== 3 && i !== cols.length) cl.alignment = { horizontal:'center' }; });
+        });
+      });
+    });
+    return wb.xlsx.writeBuffer();
+  }).then(function(buf){
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    a.download = 'LEAD TIME' + (ccId ? ' - CC ' + ltCCDe(ccId).cc : '') + ' ' + fmtBR(hoje()).replace(/\//g, '-') + '.xlsx';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }).catch(function(err){ toast('Erro ao gerar a planilha: ' + err.message, true); }).then(function(){ loading(false); });
+}
+
+/* a rotina some quando outra tela é aberta */
+escondeDocs = (function(orig){ return function(){ orig.apply(this, arguments); var v = $('view-lt'); if(v) v.style.display = 'none'; ltFecharModal(); }; })(escondeDocs);
+
 </script>
 <!-- ==================== COLABORADORES DA FUNÇÃO (dashboard) ==================== -->
 <div class="overlay" id="dlg-func" onclick="if(event.target===this)closeDlg('dlg-func')">
@@ -7274,6 +7869,11 @@ function pmEmail(){ var t = $('pm-txt').value.replace(/\*/g, '').replace(/(^|\n)
     </div>
     <div class="pe-rod"><span class="flex"></span><button type="button" class="btn" onclick="pmEmail()">&#9993; E-mail</button><button type="button" class="btn pm-wa" onclick="pmWhats()">WhatsApp</button><button type="button" class="btn primary" onclick="pmCopiar()">Copiar mensagem</button></div>
   </div>
+</div>
+
+<div class="lt-m" id="lt-m" onmousedown="if(event.target===this)ltFecharModal()">
+  <div class="lt-m-box"><div class="lt-m-cab"><span id="lt-m-tit"></span><button type="button" class="pe-x" onclick="ltFecharModal()">&#10005;</button></div>
+  <div class="lt-m-corpo" id="lt-m-corpo" onkeydown="if(event.key==='Enter'&&event.target.tagName==='INPUT'){var b=document.querySelector('#lt-m-rod .primary');if(b)b.click();}"></div><div class="lt-m-rod" id="lt-m-rod"></div></div>
 </div>
 </body>
 </html>
