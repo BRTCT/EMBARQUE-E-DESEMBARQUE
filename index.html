@@ -1749,6 +1749,11 @@
 
   .emb-ro-tag{display:none;align-items:center;gap:5px;background:#fff1d1;color:#8a5a00;border:1px solid #f3dc9e;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;}
   html.emb-ro .emb-ro-tag{display:inline-flex;}
+
+  .fpcv-sel{height:28px;border:1px solid #dfe5ec;border-radius:7px;background:#fff;font:inherit;font-size:11.5px;padding:0 4px;max-width:200px;}
+  .fpcv-sel:disabled{border-color:transparent;background:transparent;color:inherit;-webkit-appearance:none;appearance:none;}
+  .fpcv-ren{border:0;background:transparent;color:inherit;opacity:.55;cursor:pointer;font-size:12px;margin-left:3px;padding:0 2px;}
+  .fpcv-ren:hover{opacity:1;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -1993,6 +1998,7 @@
           <label for="dv-cc">CC</label><select id="dv-cc" onchange="docsFiltro('cc',this.value)"></select>
           <label for="dv-st">Status</label><select id="dv-st" onchange="docsFiltro('st',this.value)"></select>
           <label for="dv-sit" id="dv-sit-l">Validade</label><select id="dv-sit" onchange="docsFiltro('sit',this.value)"></select>
+          <label for="dv-fpcv" id="dv-fpcv-l" style="display:none;">Função PCV</label><select id="dv-fpcv" style="display:none;" onchange="docsFiltro('fpcv',this.value)"></select>
           <input id="dv-q" type="text" placeholder="&#128269; Colaborador, fun&ccedil;&atilde;o, observa&ccedil;&atilde;o..." oninput="docsFiltro('q',this.value)">
           <button type="button" class="btn" id="dv-limpar" onclick="docsLimparFiltros()" style="display:none;">&#10005; Limpar filtros</button>
         </div>
@@ -4709,6 +4715,7 @@ var DOCS = {
       {k:'colaborador', l:'Colaborador', cls:'nm'},
       {k:'matricula_taboca', l:'Matrícula Taboca'},
       {k:'funcao', l:'Função'},
+      {k:'funcao_pcv', l:'Função PCV', fpcv:true},
       {k:'responsavel_atual', l:'Responsável atual', resp:true},
       {k:'_etapas', l:'Etapas'},
       {k:'_proc', l:'Etapa atual / dias'},
@@ -4724,6 +4731,7 @@ var DOCS = {
       {k:'matricula_taboca', l:'Matrícula Taboca', ph:'Nº da matrícula na Taboca'},
       {k:'cc', l:'Centro de custo', cc:true},
       {k:'funcao', l:'Função', funcao:true},
+      {k:'funcao_pcv', l:'Função PCV', fpcv:true},
       {k:'status', l:'Status', status:true},
       {sec:'Etapas do processo'},
       {checklist:true},
@@ -5057,9 +5065,10 @@ function montaFiltrosDocs(){
   $('dv-sit').innerHTML='<option value="__all">Todas</option>'+sitOpcoes(t).map(function(o){ return '<option value="'+o[0]+'">'+o[1]+'</option>'; }).join('');
   $('dv-sit').value=ui.sit;
   $('dv-q').value=ui.q;
+  fpcvMontarFiltro(t, ui);
 }
 function docsFiltro(k, v){ state.docUI[state.docTipo][k]=v; renderDocs(); }
-function docsLimparFiltros(){ var ui=state.docUI[state.docTipo]; ui.cc=''; ui.st='__all'; ui.sit='__all'; ui.q=''; ui.sort=null; montaFiltrosDocs(); renderDocs(); }
+function docsLimparFiltros(){ var ui=state.docUI[state.docTipo]; ui.fpcv=''; ui.cc=''; ui.st='__all'; ui.sit='__all'; ui.q=''; ui.sort=null; montaFiltrosDocs(); renderDocs(); }
 function ordenaDocs(k){
   var ui=state.docUI[state.docTipo];
   if(!ui.sort || ui.sort.k!==k) ui.sort={k:k, dir:1};
@@ -5124,6 +5133,7 @@ function celulaDoc(t, c, x){
   if(c.k==='_etapas') return etapasHTML(t, r);
   if(c.k==='_proc') return procHTML(t, r);
   if(c.k==='status') return badgeSt(r.status);
+  if(c.fpcv) return fpcvSelectHTML(r.funcao_pcv||'', ' class="fpcv-sel" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()" onchange="fpcvSalvar(this,\''+t+'\',\''+esc(r.id)+'\')"'+(state.editMode?'':' disabled'));
   if(c.resp) return respSelectHTML(r.responsavel_atual||'', ' onclick="event.stopPropagation()" ondblclick="event.stopPropagation()" onchange="respSalvar(this,\''+t+'\',\''+esc(r.id)+'\')"'+(state.editMode?'':' disabled')+' title="Responsável atual pelo processo"');
   if(c.k==='colaborador' && t==='pcv' && r.colaborador) return esc(r.colaborador)+fotoChip('pcv', r.colaborador);
   v=r[c.k];
@@ -5136,9 +5146,9 @@ function renderDocs(){
   var ncol=cfg.colunas.length+1;
   $('dv-head').innerHTML='<tr><th style="width:30px;"></th>'+cfg.colunas.map(function(c){
     var s = ui.sort&&ui.sort.k===c.k ? (ui.sort.dir===1?'▲':'▼') : '';
-    return '<th class="srt" onclick="ordenaDocs(\''+c.k+'\')" title="Clique para ordenar">'+esc(c.l)+' <span class="srt-i">'+s+'</span></th>';
+    return '<th class="srt" onclick="ordenaDocs(\''+c.k+'\')" title="Clique para ordenar">'+esc(c.l)+' <span class="srt-i">'+s+'</span>'+(c.fpcv&&state.editMode?'<button type="button" class="fpcv-ren" title="Renomear coluna" onclick="event.stopPropagation();fpcvRenomear()">&#9998;</button>':'')+'</th>';
   }).join('')+'</tr>';
-  var temFiltro = ui.cc || ui.st!=='__all' || ui.sit!=='__all' || ui.q || ui.sort;
+  var temFiltro = ui.cc || ui.st!=='__all' || ui.sit!=='__all' || ui.q || ui.sort || ui.fpcv;
   $('dv-limpar').style.display = temFiltro ? '' : 'none';
   var av=$('dv-aviso');
   if(state.docLocal[t]){ av.innerHTML=avisoLocalHTML(t); av.style.display='block'; }
@@ -5152,7 +5162,7 @@ function renderDocs(){
   var q=(ui.q||'').trim().toUpperCase();
   var passaCC=function(x){ if(!ui.cc) return true; if(ui.cc==='__sem') return !x.r.cc; return String(x.r.cc||'')===ui.cc; };
   var passaQ=function(x){ if(!q) return true; var r=x.r; return [r.colaborador,r.matricula_taboca,r.funcao,r.cc,r.etapa,r.observacoes,r.responsavel,r.tipo_acesso,r.numero_cracha].join(' ').toUpperCase().indexOf(q)!==-1; };
-  var baseResumo=todos.filter(function(x){ return passaCC(x)&&passaQ(x); });
+  var baseResumo=todos.filter(function(x){ return passaCC(x)&&passaQ(x)&&fpcvPassa(t, ui, x); });
   // Faixa de resumo
   var c=contaDocs(baseResumo);
   var chips='<span class="rs-tot"><b>'+c.total+'</b> colaborador'+(c.total===1?'':'es')+'</span>';
@@ -5243,7 +5253,9 @@ function abrirDocForm(modo, t, id){
     var v = r && r[f.k]!=null ? String(r[f.k]) : '';
     var id_='df-'+f.k, attrs=' id="'+id_+'"'+(ro?' disabled':'');
     var campo;
-    if(f.resp){
+    if(f.fpcv){
+      campo=fpcvSelectHTML(v, attrs);
+    } else if(f.resp){
       campo=respSelectHTML(v, attrs+' onchange="this.className=\'resp-sel \'+respClasse(this.value)"');
     } else if(f.status){
       var nv=normSt(v);
@@ -8039,6 +8051,63 @@ api = (function(orig){
   };
 })(api);
 toggleEditMode = (function(orig){ return function(){ if(EMB_RO){ $('chk-edit-mode').checked = false; state.editMode = false; toast('Seu usuário é somente visualização.', true); return; } return orig.apply(this, arguments); }; })(toggleEditMode);
+
+
+
+/* ================= CONTROLE DE PCV: coluna "Função PCV" =================
+   Lista suspensa com as funções abaixo; o título da coluna pode ser renomeado (fica no banco,
+   tabela emb_config, chave pcv_titulo_funcao) e vale para todos. */
+var FPCV_OPS = ['MOTORISTA LEVE', 'MOTORISTA OP. MUNK', 'OPERADOR', 'MOTORISTA OP. DE BETONEIRA', 'MOTORISTA DE ÔNIBUS', 'OPERADOR DE MÁQUINAS'];
+var FPCV_CHAVE = 'pcv_titulo_funcao';
+function fpcvSelectHTML(v, attrs){
+  var ops = FPCV_OPS.slice(); if(v && ops.indexOf(v) < 0) ops.push(v);
+  return '<select' + attrs + '><option value=""></option>' + ops.map(function(o){ return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+}
+function fpcvAplicarTitulo(tit){
+  tit = String(tit || '').trim(); if(!tit) return;
+  DOCS.pcv.colunas.concat(DOCS.pcv.form).forEach(function(c){ if(c.fpcv) c.l = tit; });
+}
+function fpcvCarregarTitulo(){
+  return api('emb_config?select=valor&chave=eq.' + FPCV_CHAVE).then(function(r){ if(r && r[0] && r[0].valor) fpcvAplicarTitulo(r[0].valor); }).catch(function(){});
+}
+function fpcvSalvar(sel, t, id){
+  if(!state.editMode){ toast('Modo de edição desativado.', true); return; }
+  var r = docById(t, id), ant = r ? (r.funcao_pcv || '') : '', v = sel.value;
+  sel.disabled = true;
+  docsSalvar(t, { funcao_pcv: v || null }, id).then(function(){ toast((r ? r.colaborador + ': ' : '') + (v || 'sem ' + DOCS.pcv.colunas.filter(function(c){ return c.fpcv; })[0].l.toLowerCase()) + '.'); })
+    .catch(function(e){ sel.value = ant; var m = String(e && e.message || e); toast(/funcao_pcv/.test(m) ? 'Rode o arquivo embarque_pcv_funcao.sql no Supabase.' : 'Não foi possível salvar: ' + m, true); })
+    .then(function(){ sel.disabled = !state.editMode; fpcvMontarFiltro(state.docTipo, state.docUI[state.docTipo]); });
+}
+function fpcvRenomear(){
+  if(!state.editMode){ toast('Modo de edição desativado.', true); return; }
+  var atual = DOCS.pcv.colunas.filter(function(c){ return c.fpcv; })[0].l;
+  var novo = prompt('Novo título da coluna:', atual);
+  if(novo == null) return; novo = novo.trim().replace(/\s+/g, ' ');
+  if(!novo || novo === atual) return;
+  api('emb_config?on_conflict=chave', { method:'POST', body:{ chave:FPCV_CHAVE, valor:novo }, prefer:'resolution=merge-duplicates' })
+    .then(function(){ fpcvAplicarTitulo(novo); renderDocs(); fpcvMontarFiltro('pcv', state.docUI.pcv); toast('Coluna renomeada para "' + novo + '".'); })
+    .catch(function(e){ var m = String(e && e.message || e); toast(/emb_config/.test(m) ? 'Rode o arquivo embarque_pcv_funcao.sql no Supabase.' : 'Não foi possível renomear: ' + m, true); });
+}
+/* filtro da coluna */
+function fpcvPassa(t, ui, x){
+  if(t !== 'pcv' || !ui.fpcv) return true;
+  var v = x.r.funcao_pcv || '';
+  return ui.fpcv === '__sem' ? !v : v === ui.fpcv;
+}
+function fpcvMontarFiltro(t, ui){
+  var sel = $('dv-fpcv'), lab = $('dv-fpcv-l'), eh = t === 'pcv';
+  sel.style.display = lab.style.display = eh ? '' : 'none';
+  if(!eh) return;
+  lab.textContent = DOCS.pcv.colunas.filter(function(c){ return c.fpcv; })[0].l;
+  var cont = {}, sem = 0; (state.docs.pcv || []).forEach(function(r){ if(r.funcao_pcv) cont[r.funcao_pcv] = (cont[r.funcao_pcv] || 0) + 1; else sem++; });
+  var ops = FPCV_OPS.slice(); Object.keys(cont).forEach(function(k){ if(ops.indexOf(k) < 0) ops.push(k); });
+  sel.innerHTML = '<option value="">Todas</option>' + ops.map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + ' (' + (cont[o] || 0) + ')</option>'; }).join('') + '<option value="__sem">Sem informação (' + sem + ')</option>';
+  sel.value = ui.fpcv || ''; if(sel.value !== (ui.fpcv || '')){ ui.fpcv = ''; sel.value = ''; }
+}
+/* carrega o título junto com os dados do PCV */
+docsCarregar = (function(orig){
+  return function(t, forcar){ if(t !== 'pcv') return orig(t, forcar); return fpcvCarregarTitulo().then(function(){ return orig(t, forcar); }); };
+})(docsCarregar);
 
 </script>
 <!-- ==================== COLABORADORES DA FUNÇÃO (dashboard) ==================== -->
