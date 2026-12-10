@@ -1746,6 +1746,9 @@
   .lgx-wa{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;background:#25d366;border-radius:50%;width:44px;height:44px;box-shadow:0 6px 16px rgba(37,211,102,.35);transition:transform .2s,filter .15s;}
   .lgx-wa:hover{filter:brightness(1.07);transform:scale(1.08);}
   .lgx-wa svg{width:24px;height:24px;fill:#fff;}
+
+  .emb-ro-tag{display:none;align-items:center;gap:5px;background:#fff1d1;color:#8a5a00;border:1px solid #f3dc9e;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+  html.emb-ro .emb-ro-tag{display:inline-flex;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -1757,7 +1760,7 @@
   <button type="button" class="tab-new" onclick="novaAba()" title="Nova aba" aria-label="Nova aba">+</button>
   <div class="flex"></div>
   <div class="sess">
-    <div class="hide-sm" id="emb-operador">operador</div>
+    <span class="emb-ro-tag" title="Seu usuário pode consultar, mas não alterar">&#128065; Somente visualização</span><div class="hide-sm" id="emb-operador">operador</div>
     <div id="data-hoje"></div>
     <div class="hide-sm">Parente Andrade / Pa - Manaus</div>
     <div class="logoff" id="emb-logoff" onclick="location.reload()">&#10005; Log Off</div>
@@ -7966,6 +7969,7 @@ function lgxCriar(){
 }
 function lgxLiberar(r, restaurando){
   EMB_CFG = { usuario:r.usuario, nome:r.nome || r.usuario, externo:true };
+  embAplicarPermissao(r);
   $('emb-operador').textContent = EMB_CFG.nome;
   $('emb-logoff').onclick = lgxSair;
   try{ localStorage.setItem(LGX_CHAVE, JSON.stringify({ id:r.id, usuario:r.usuario, nome:EMB_CFG.nome, expira:Date.now() + LGX_HORAS * 3600e3 })); }catch(e){}
@@ -7988,7 +7992,11 @@ setInterval(function(){
   if(!x || x.expira < Date.now()) lgxSair();
 }, 60000);
 function lgxInicio(){
-  if(EMB_CFG){ lgxIniciarApp(); return; }   /* dentro do Portal */
+  if(EMB_CFG){   /* dentro do Portal */
+    if(EMB_CFG.podeEditar === false) embAplicarPermissao({ emb_pode_editar:'Não' });
+    if(EMB_CFG.usuario) lgxBuscar(String(EMB_CFG.usuario).toLowerCase()).then(function(r){ if(r) embAplicarPermissao(r); }).catch(function(){});
+    lgxIniciarApp(); return;
+  }
   var x = null; try{ x = JSON.parse(localStorage.getItem(LGX_CHAVE) || 'null'); }catch(e){}
   if(x && x.expira > Date.now() && x.usuario){
     /* confere se o cadastro continua ativo e com acesso */
@@ -8001,6 +8009,36 @@ function lgxInicio(){
 }
 /* a tela de login fica no fim da página: espera ela existir */
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lgxInicio); else lgxInicio();
+
+
+
+/* ================= PERMISSÃO DE EDIÇÃO =================
+   Cadastro de Usuários do Portal: "Embarque Taboca - pode editar" (emb_pode_editar).
+   "Não" = somente visualização: Modo Edição desligado e travado, e nada é gravado no banco.
+   Administrador sempre pode editar. Vazio (cadastros antigos) = pode editar. */
+var EMB_RO = false;
+function embPodeEditar(r){ return !r || r.admin === 'Sim' || r.emb_pode_editar !== 'Não'; }
+function embAplicarPermissao(r){
+  EMB_RO = !embPodeEditar(r);
+  var chk = $('chk-edit-mode');
+  document.documentElement.classList.toggle('emb-ro', EMB_RO);
+  if(EMB_RO){ state.editMode = false; if(chk){ chk.checked = false; chk.disabled = true; chk.parentNode.title = 'Seu usuário é somente visualização'; } }
+  else if(chk){ chk.disabled = false; }
+  if(typeof LT !== 'undefined' && $('view-lt') && $('view-lt').style.display === 'flex') ltRender();
+}
+/* trava de segurança: com somente visualização, nenhuma gravação sai daqui */
+api = (function(orig){
+  var avisou = 0;
+  return function(path, opts){
+    var m = String((opts && opts.method) || 'GET').toUpperCase();
+    if(EMB_RO && m !== 'GET' && !/^usuarios\?/.test(path)){
+      if(Date.now() - avisou > 2500){ avisou = Date.now(); toast('Seu usuário é somente visualização. Para alterar, fale com o RH.', true); }
+      return Promise.reject(new Error('Usuário somente visualização'));
+    }
+    return orig(path, opts);
+  };
+})(api);
+toggleEditMode = (function(orig){ return function(){ if(EMB_RO){ $('chk-edit-mode').checked = false; state.editMode = false; toast('Seu usuário é somente visualização.', true); return; } return orig.apply(this, arguments); }; })(toggleEditMode);
 
 </script>
 <!-- ==================== COLABORADORES DA FUNÇÃO (dashboard) ==================== -->
